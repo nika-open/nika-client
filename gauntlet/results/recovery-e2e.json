@@ -1,11 +1,11 @@
 {
-  "engine": "nika 0.125.2 (ae2d5f0b7)",
-  "package": "nika-open-nika-0.125.2.tgz",
+  "engine": "nika 0.126.1 (26662fda8)",
+  "package": "nika-open-nika-0.126.1.tgz",
   "process_count": 2,
   "installed_from_pack": true,
   "project": "two-process-durable-recovery",
   "status": "succeeded",
-  "job_id": "d1dedbd9-82bc-4a77-9f53-4920563fd426",
+  "job_id": "66002c71-c6a5-4a04-b744-9de74758ce56",
   "producer_last_event_id": 1,
   "resumed_sequences": [
     2

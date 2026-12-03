@@ -1,4 +1,4 @@
 # Candidate nika-open/nika commit for premerge qualification.
 # Not a release pin and not ENGINE_PIN. Exact 40-hex SHA only.
-# Release train 0.125.2: the commit tag v0.125.2 names, as ENGINE_QUAL_PIN.
-ae2d5f0b7f0e289f78780015c38f100dac5a1250
+# Release train 0.126.1: the commit tag v0.126.1 names, as ENGINE_QUAL_PIN.
+26662fda81cfe721b8813b1a9ff0e885640ad2db

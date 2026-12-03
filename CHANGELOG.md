@@ -7,6 +7,71 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.126.1] - 2026-12-03
+
+### Changed
+
+- **Release train 0.126.1, in lockstep with engine `v0.126.1`.** The machine
+  protocol stays 2. `package.json` is 0.126.1 and `sync:native-versions` moved
+  the four native payload manifests, the `optionalDependencies` and the
+  lockfile with it. `ENGINE_QUAL_PIN` and `ENGINE_CANDIDATE` name the commit
+  engine tag `v0.126.1` names (`nika 0.126.1 (26662fda8)`). The package goes
+  from 0.125.2 to 0.126.1: engine 0.126.0 has no package of its own. The
+  package's API is the one of 0.125.2: no method, option, export or type
+  changed.
+- The pinned `openapi.json` and `src/generated/openapi.d.ts` are the served
+  document of the released engine 0.126.1. It differs from 0.125.2's in
+  `info.version` only, as 0.126.0's does, a live `nika serve` 0.126.1 serves
+  that same document, and the types generated from it are unchanged. Its
+  `/health` and `--sdk-identity` answers differ from 0.125.2's only by the
+  engine version, the build sha and the embedded spec commit (`93188b7`):
+  machine protocol 2, the same format versions and the same capabilities.
+  The seven routes 0.125.0 added stay pinned and not wrapped
+  (`check:coverage` lists them).
+- The five committed gauntlet ledgers were recorded again against the
+  verified public binary: the 100-workflow corpus, the hostile suite (14/14,
+  72 real engine runs), the five mini-SaaS projects, the six depth projects
+  and the two-process recovery. Every behavioral verdict is the one 0.125.2
+  recorded, and the 100 corpus output hashes and the six consumer app
+  digests are unchanged: only the engine and package identities, the pack
+  digest, one fresh trace and job identifier and timings moved. A full
+  replay into a scratch directory, one-door and compile parity included,
+  then matched every committed ledger (`check:release-replay`).
+- Engine 0.126.0 is a corrective release, most of it on agent seats over
+  ACP, and 0.126.1 a security release. `nika check` and the run refuse a
+  secret in a builtin's path argument (`NIKA-SEC-006`), `temperature` on an
+  `agent:` task's seat and `max_turns` on any seat but `claude-code`
+  (`NIKA-465`), and a jq program past the engine's new bound; an `agent:`
+  task on an ACP seat without `schema:` outputs its turn's last message; a
+  `fromjson` text or a jq value nested deeper than 127 levels is refused
+  with a typed error; a resume from the shell that drops a `--var` exits 3;
+  and on a redirect to another origin, `nika:fetch` and `nika:notify` keep
+  the run's secrets or refuse with `NIKA-SEC-004`. Their release notes
+  ([0.126.0](https://github.com/nika-open/nika/releases/tag/v0.126.0),
+  [0.126.1](https://github.com/nika-open/nika/releases/tag/v0.126.1)) list
+  the rest, among them the security advisories they fix.
+
+### Documentation
+
+- The README, `SECURITY.md` and `AGENTS.md` call 0.126 the current release
+  line and 0.125.x the previous one. The README says the package bundles
+  `nika 0.126.1 (26662fda8)`, and its `nika check` excerpt, rerun on
+  0.126.1, reads as it did on 0.125.2.
+- `docs/upgrading-to-0.123.md` gains « From 0.125 to 0.126 »: the same
+  protocol and served document, the files 0.126 refuses that 0.125.2
+  accepted, the data a run returns differently, what a seat no longer loads,
+  the redirect rule of 0.126.1 and the resume rule, which no call of this
+  package meets. Its steps install 0.126.1 and name the image
+  `ghcr.io/nika-open/nika:0.126.1`, its table adds the 0.126 pair, and it
+  links the engine's 0.126.0 and 0.126.1 release notes. `docs/compile.md`
+  adds 0.126.0 and 0.126.1 to the engine history, `docs/glossary.md`,
+  `docs/http-api.md` and `docs/README.md` add 0.126 to the protocol-2
+  engines, and `docs/architecture.md`, `docs/runs.md` and
+  `docs/migrating-to-0.116.md` name 0.126.1.
+- The recordings under `media/` still show the published 0.125.2 package,
+  as their captions say; they are recorded again from the published 0.126.1
+  in a separate change.
+
 ## [0.125.2] - 2026-11-26
 
 ### Changed
