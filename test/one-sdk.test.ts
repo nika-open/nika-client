@@ -863,9 +863,81 @@ describe('HTTP transport', () => {
       | 'trace_journal_unavailable'
       | 'sealed'
       | 'unsealed'
+      | 'intact'
+      | 'forged'
+      | 'gap'
       | (string & {})
       | undefined
     >();
+  });
+
+  // The door keeps the ATTAINED tier in `verdict`; a forged seal or an anchor
+  // gap still reads `ok` / `sealed` and carries the failure in `exit` (the
+  // CLI's FILE class) and in `reason`. Both were measured on 0.126.1, and
+  // both read `verified: true` while the SDK looked at the word alone
+  // (NIK-574).
+  it('fails a held verdict word when the seal it names is forged', async () => {
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(healthResponse())
+      .mockResolvedValueOnce(jsonResponse({
+        verdict: 'ok',
+        reason: 'forged',
+        exit: 2,
+        trace_id: 'trace-remote',
+        seal: { tier: 'forged' },
+      }));
+    const verdict = await remote(fetch as typeof globalThis.fetch).traceVerify({
+      job_id: '00000000-0000-4000-8000-000000000001',
+      trace_id: 'trace-remote',
+    });
+    expect(verdict).toMatchObject({
+      verified: false,
+      verdict: 'ok',
+      reason: 'forged',
+      exit: 2,
+    });
+  });
+
+  it('fails a sealed verdict whose seal does not cover the chain', async () => {
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(healthResponse())
+      .mockResolvedValueOnce(jsonResponse({
+        verdict: 'sealed',
+        reason: 'gap',
+        exit: 2,
+        trace_id: 'trace-remote',
+      }));
+    const verdict = await remote(fetch as typeof globalThis.fetch).traceVerify({
+      job_id: '00000000-0000-4000-8000-000000000001',
+      trace_id: 'trace-remote',
+    });
+    expect(verdict).toMatchObject({ verified: false, exit: 2 });
+  });
+
+  it('keeps a zero exit and an unheld reason vocabulary verified', async () => {
+    // The positive control, and the older-resident fallback: no `exit` to
+    // read, so the reason decides, and none of the failing tiers is named.
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(healthResponse())
+      .mockResolvedValueOnce(jsonResponse({
+        verdict: 'sealed',
+        reason: 'intact',
+        exit: 0,
+        trace_id: 'trace-remote',
+      }))
+      .mockResolvedValueOnce(jsonResponse({
+        verdict: 'ok',
+        trace_id: 'trace-remote',
+      }));
+    const client = remote(fetch as typeof globalThis.fetch);
+    await expect(client.traceVerify({
+      job_id: '00000000-0000-4000-8000-000000000001',
+      trace_id: 'trace-remote',
+    })).resolves.toMatchObject({ verified: true, exit: 0 });
+    await expect(client.traceVerify({
+      job_id: '00000000-0000-4000-8000-000000000001',
+      trace_id: 'trace-remote',
+    })).resolves.toMatchObject({ verified: true });
   });
 
   it('refuses absent options, cancels through the live route, and keeps trace refusal typed', async () => {

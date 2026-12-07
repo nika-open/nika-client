@@ -824,9 +824,11 @@ export interface NikaTraceVerifyResult {
   /**
    * The package's own binding. Locally: the engine's verifier held and the
    * receipt matches its evidence (a keyless run's receipt does not). Over
-   * HTTP: the server's verdict holds and names this receipt's `trace_id`;
-   * `ok` holds too, so over HTTP `verified: true` includes an intact but
-   * unsigned journal. Read it before `verdict`.
+   * HTTP: the server's verdict holds, names this receipt's `trace_id`, and
+   * its `exit` is 0 (a forged seal keeps the attained word `ok` and fails on
+   * `exit`, so the word alone is never enough). `ok` holds, so over HTTP
+   * `verified: true` includes an intact but unsigned journal. Read it before
+   * `verdict`.
    */
   verified: boolean;
   /**
@@ -863,7 +865,10 @@ export interface NikaTraceVerifyResult {
    * `receipt_mismatch` when the receipt does not match the engine's evidence;
    * a verifier that failed (`verdict: 'invalid'` with its `exitCode`) and a
    * verdict that holds carry none. Over HTTP the server always sends one:
-   * beside a verdict that holds it is the seal tier (`sealed`, `unsealed`).
+   * beside a verdict that holds it is the seal tier (`intact`, `unsealed`),
+   * and `forged` (the seal does not verify) or `gap` (the chain is intact
+   * under a seal that does not cover it) fail the same way a non-zero `exit`
+   * does.
    */
   reason?:
     | 'trace_invalid'
@@ -872,8 +877,17 @@ export interface NikaTraceVerifyResult {
     | 'trace_journal_unavailable'
     | 'sealed'
     | 'unsealed'
+    | 'intact'
+    | 'forged'
+    | 'gap'
     | (string & {});
   trace_id?: string;
+  /**
+   * The CLI's exit class for the verification, over HTTP only. `0` means the
+   * verifier held; `2` is its FILE class and fails `verified` whatever the
+   * verdict word says. The engine OpenAPI tells a caller to read it.
+   */
+  exit?: number;
   exitCode?: number;
   output?: string;
   [key: string]: unknown;

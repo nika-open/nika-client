@@ -692,6 +692,7 @@ export class HttpTransport implements Transport {
     if (
       typeof object.verdict !== 'string'
       || (object.reason !== undefined && typeof object.reason !== 'string')
+      || (object.exit !== undefined && typeof object.exit !== 'number')
       || (object.trace_id !== undefined && typeof object.trace_id !== 'string')
     ) {
       throw new NikaProtocolError(this.kind, 'Trace verification verdict was malformed');
@@ -701,9 +702,20 @@ export class HttpTransport implements Transport {
     // verified, whatever its word.
     const traceBound = typeof object.trace_id === 'string'
       && object.trace_id === receipt.trace_id;
+    // The word alone is not enough. The door keeps the ATTAINED tier in
+    // `verdict` (a forged seal still reads `ok`) and carries the failure in
+    // `exit` (the CLI's FILE class, 2) and in `reason` (`forged`), which is
+    // what the engine OpenAPI tells a caller to read. A non-zero `exit`, or a
+    // forged/tampered reason, therefore outranks the word (NIK-574). A
+    // resident too old to send `exit` falls back to the reason, then the word.
+    const failed = object.exit !== undefined
+      ? object.exit !== 0
+      : object.reason === 'forged' || object.reason === 'tampered';
     return {
       ...object,
-      verified: POSITIVE_TRACE_VERDICTS.has(object.verdict.toUpperCase()) && traceBound,
+      verified: POSITIVE_TRACE_VERDICTS.has(object.verdict.toUpperCase())
+        && traceBound
+        && !failed,
     } as NikaTraceVerifyResult;
   }
 
