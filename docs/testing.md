@@ -160,7 +160,13 @@ Record exact commands, versions, commit SHAs, platform, run counts, cost, and
 the path to machine-readable results. A green unit suite alone is never release
 evidence. A failed or skipped lane stays named; it is not rounded into a pass.
 
-The release ceremony is deliberately two-step. `release.yml` validates the
+The release ceremony is deliberately two-step, and a publication runs from its
+release tag. `release-tag.yml`, dispatched on `main`, tags the merged train's
+commit `v<version>` (or reuses a tag that already names it, and refuses one
+that names another commit), then dispatches `release.yml` on that tag. On `main`,
+`release.yml` only dry-runs; a publication requires `refs/tags/v<version>`
+naming the dispatched commit, on `main`, so the npm provenance of every package
+names the release tag. `release.yml` validates the
 tagged engine assets, starts the released Linux binary, proves the live
 OpenAPI/types pin, embeds the exact prepared commit and release version in all
 five package manifests before packing, and publishes four payloads plus the SDK
@@ -169,15 +175,17 @@ to the workflow identity. Every package registers organization `nika-open`,
 repository `nika-client`, workflow filename `release.yml`, and environment
 `npm-publish`, with direct `npm publish` enabled. The GitHub-hosted publish job
 uses Node 24, npm 11.19.1 and `id-token: write`; it receives no npm write token.
-`release-heal.yml` dispatches that same file on `main`; it does not publish or
-exchange an OIDC token itself. All five package manifests identify the SDK
+`release-heal.yml` dispatches `release-tag.yml` on `main`; neither publishes or
+exchanges an OIDC token itself. All five package manifests identify the SDK
 repository; native `SOURCE.json` still identifies the separate engine source.
 See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
 An occupied version is accepted only after its exact
 prepared tarball integrity and fetched registry bytes match; errors other than
-an explicit registry 404 refuse publication. `release-finalize.yml` refuses to create the SDK tag and GitHub
-Release until all five exact versions are publicly observable on npm and every
-published manifest carries the same prepared commit and version.
+an explicit registry 404 refuse publication. `release-finalize.yml` refuses to
+create the GitHub Release until the release tag names the prepared commit, all
+five exact versions are publicly observable on npm and every published manifest
+carries the same prepared commit and version. Rerunning a failed publication
+reuses its tag; a change to the train's code ships as the next version.
 
 ## One-door parity and process supervision
 

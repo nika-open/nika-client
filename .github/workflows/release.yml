@@ -1,6 +1,9 @@
 name: Release
 
 # SECURITY: no github.event text is interpolated directly into shell source.
+# A publication runs from its release tag: release-tag.yml tags the merged
+# train's main commit, then dispatches this file on refs/tags/v<version>, so
+# the npm provenance names that tag. On main this file only dry-runs.
 # npm trusted publishing exchanges this GitHub-hosted job's OIDC identity.
 # Register all five packages for nika-open/nika-client, release.yml,
 # environment npm-publish, with direct npm publish allowed. No npm write
@@ -22,7 +25,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == format('refs/tags/v{0}', github.event.inputs.version)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -41,6 +44,33 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+
+      - name: Publication runs from its release tag
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF" in
+            refs/heads/main)
+              if [ "$DRY_RUN" != true ]; then
+                echo "::error::a publication runs from its release tag: dispatch release-tag.yml"
+                exit 1
+              fi
+              ;;
+            "refs/tags/v$VERSION")
+              tagged="$(git rev-parse "refs/tags/v$VERSION^{commit}")"
+              if [ "$tagged" != "$GITHUB_SHA" ]; then
+                echo "::error::v$VERSION names $tagged, not the dispatched $GITHUB_SHA"
+                exit 1
+              fi
+              if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+                echo "::error::v$VERSION names a commit that is not on main"
+                exit 1
+              fi
+              ;;
+            *)
+              echo "::error::Release runs from main (dry run) or from refs/tags/v$VERSION, not $GITHUB_REF"
+              exit 1
+              ;;
+          esac
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -259,7 +289,7 @@ jobs:
         run: |
           prepared_sha="$(git rev-parse HEAD)"
           if [ "$prepared_sha" != "$GITHUB_SHA" ]; then
-            echo "::error::checked-out preparation commit differs from dispatched main commit"
+            echo "::error::checked-out preparation commit differs from the dispatched commit"
             exit 1
           fi
           node scripts/stamp-release-commit.mjs "$prepared_sha"
@@ -382,7 +412,7 @@ jobs:
             "$VERSION" "$PREPARED_SHA" "$NATIVE_PACKAGE"
 
   publish:
-    if: github.ref == 'refs/heads/main' && github.event.inputs.dry_run != 'true'
+    if: github.ref == format('refs/tags/v{0}', github.event.inputs.version) && github.event.inputs.dry_run != 'true'
     needs: [prepare, verify-native-runtime]
     runs-on: ubuntu-latest
     # Five sequential publications, each waiting until npm serves it. For 0.123.2
@@ -449,5 +479,6 @@ jobs:
             echo "- Order: four native payloads, then root SDK"
             echo "- Authentication: npm trusted publishing (GitHub OIDC) · release.yml / npm-publish · Sigstore provenance"
             echo "- Prepared commit: $(jq -r .prepared_sha release-candidate/release-metadata.json)"
-            echo "- Next: release-finalize.yml tags the SDK once all five versions are observable on npm"
+            echo "- Published from: $GITHUB_REF"
+            echo "- Next: release-finalize.yml creates the GitHub Release on that tag once all five versions are observable on npm"
           } >> "$GITHUB_STEP_SUMMARY"
