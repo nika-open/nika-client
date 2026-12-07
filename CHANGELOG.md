@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **A publication runs from its release tag.** `release-tag.yml` tags the
+  merged train's `main` commit `v<version>`, then starts `release.yml` on
+  that tag, so the npm provenance of all five packages names
+  `refs/tags/v<version>`. On `main`, `release.yml` only dry-runs, and it
+  publishes only when the tag names the dispatched commit on `main`.
+  `release-heal.yml` dispatches `release-tag.yml`, and `release-finalize.yml`
+  creates the GitHub Release on the existing tag instead of creating it.
+
 ### Documentation
 
 - The recordings and the `sdk-doors` illustration under `media/` are

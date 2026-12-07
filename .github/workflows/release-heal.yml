@@ -2,8 +2,9 @@ name: release-heal
 
 # The SDK rides every wave without a hand on the dispatch button
 # (dispatched by hand for 0.100/0.101/0.102): when the engine's latest
-# release moves past npm's published version, this triggers the repo's own
-# Release workflow only after the matching SDK train is already merged.
+# release moves past npm's published version, this triggers release-tag.yml
+# only after the matching SDK train is already merged; it tags that train and
+# starts the Release workflow from the tag.
 # SECURITY: no github.event data is interpolated into shell source; the tag
 # and checked-in package version are validated before dispatch.
 
@@ -38,5 +39,5 @@ jobs:
             echo "::warning::engine is $ver but the prepared SDK train is $repo_v; waiting for its version PR"
             exit 0
           fi
-          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main -f version="$ver"
-          echo "dispatched Release $ver (npm was $npm_v)"
+          gh workflow run release-tag.yml --repo "$GITHUB_REPOSITORY" --ref main -f version="$ver"
+          echo "dispatched the release tag for $ver (npm was $npm_v)"

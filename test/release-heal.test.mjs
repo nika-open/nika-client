@@ -75,11 +75,11 @@ test('npm behind while the SDK train is not merged warns and waits', async () =>
   expect(result.calls).toEqual([]);
 });
 
-test('npm behind with the matching SDK train merged dispatches the Release workflow', async () => {
+test('npm behind with the matching SDK train merged dispatches the release tag workflow', async () => {
   const result = await execute({ npmLatest: '0.120.0', repoVersion: '0.120.1' });
   expect(result.status, result.stderr + result.stdout).toBe(0);
   expect(result.calls).toEqual([
-    'workflow run release.yml --repo nika-open/nika-client --ref main -f version=0.120.1',
+    'workflow run release-tag.yml --repo nika-open/nika-client --ref main -f version=0.120.1',
   ]);
 });
 

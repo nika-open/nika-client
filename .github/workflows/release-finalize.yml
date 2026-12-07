@@ -1,8 +1,9 @@
 name: release-finalize
 
-# Publication and repository tagging are separate receipts. This second,
-# explicit ceremony creates the repository tag and GitHub Release only after
-# all five packages are publicly observable at the exact prepared version.
+# Publication and the GitHub Release are separate receipts. release-tag.yml
+# created the release tag before publication; this second, explicit ceremony
+# creates the GitHub Release on that tag only after all five packages are
+# publicly observable at the exact prepared version.
 on:
   workflow_dispatch:
     inputs:
@@ -82,19 +83,18 @@ jobs:
             fi
           done
 
-      - name: Create the immutable SDK tag and GitHub Release
+      - name: Create the GitHub Release on the release tag
         run: |
           set -euo pipefail
           tag="v$VERSION"
-          if git rev-parse --verify --quiet "refs/tags/$tag" >/dev/null; then
-            tagged="$(git rev-list -n 1 "$tag")"
-            if [ "$tagged" != "$PREPARED_SHA" ]; then
-              echo "::error::$tag already points to $tagged, not prepared $PREPARED_SHA"
-              exit 1
-            fi
-          else
-            git tag "$tag" "$PREPARED_SHA"
-            git push origin "$tag"
+          if ! git rev-parse --verify --quiet "refs/tags/$tag" >/dev/null; then
+            echo "::error::$tag does not exist; release-tag.yml creates it before publication"
+            exit 1
+          fi
+          tagged="$(git rev-list -n 1 "$tag")"
+          if [ "$tagged" != "$PREPARED_SHA" ]; then
+            echo "::error::$tag points to $tagged, not prepared $PREPARED_SHA"
+            exit 1
           fi
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "$tag already has a GitHub Release"

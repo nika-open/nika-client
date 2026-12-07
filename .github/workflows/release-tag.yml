@@ -1,0 +1,71 @@
+name: release-tag
+
+# A publication starts here. The merged train's main commit receives its
+# release tag first, then Release runs from that tag, so the npm provenance
+# of every package names refs/tags/v<version>. A tag that already names the
+# same commit is reused; one that names another commit refuses the train.
+# A tag created by GITHUB_TOKEN starts no workflow, hence the dispatch.
+# SECURITY: no github.event text is interpolated into shell source; the
+# version input reaches the shell through env and is validated first.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Checked-in SDK + engine release train version (e.g. 0.127.0)'
+        required: true
+
+concurrency:
+  group: nika-client-release-tag-${{ github.event.inputs.version }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  tag:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: sdk-release
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Tag the train, then release from the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.event.inputs.version }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$VERSION" =~ ^0\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::invalid version: $VERSION (expected 0.x.y)"
+            exit 1
+          fi
+          repo_version="$(node -p "require('./package.json').version")"
+          if [ "$repo_version" != "$VERSION" ]; then
+            echo "::error::main prepares $repo_version, not $VERSION"
+            exit 1
+          fi
+          tag="v$VERSION"
+          if tagged="$(gh api "repos/$GITHUB_REPOSITORY/commits/tags/$tag" --jq .sha 2>/dev/null)"; then
+            if [ "$tagged" != "$GITHUB_SHA" ]; then
+              echo "::error::$tag already names $tagged, not $GITHUB_SHA"
+              exit 1
+            fi
+            echo "$tag already names $GITHUB_SHA"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" > /dev/null
+            echo "created $tag at $GITHUB_SHA"
+          fi
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "$tag" -f version="$VERSION"
+          {
+            echo "### Nika client release tag"
+            echo "- Tag: $tag → $GITHUB_SHA"
+            echo "- Next: release.yml runs from $tag; release-finalize.yml then creates the GitHub Release"
+          } >> "$GITHUB_STEP_SUMMARY"
