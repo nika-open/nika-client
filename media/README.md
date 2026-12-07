@@ -69,30 +69,35 @@ is an animated diagram of how the package runs a workflow through either door
 (README, "What happens underneath").
 
 - **Captured:** every line of code, event kind, verdict, hash, refusal code and
-  version on screen. They come from one capture on 26 November 2026 (UTC):
-  `@nika-open/nika@0.125.2` installed from the registry, its bundled
-  engine `nika 0.125.2 (ae2d5f0b7)`, and `nika serve` 0.125.2 on a loopback
+  version on screen. They come from one capture on 7 December 2026 (UTC):
+  `@nika-open/nika@0.126.1` installed from the registry, its bundled
+  engine `nika 0.126.1 (26662fda8)`, and `nika serve` 0.126.1 on a loopback
   port with a `0600` token file that was never printed, in a scratch `HOME`
-  with `NIKA_KEYCHAIN=off`, running `mock/echo`. `demo.mts` and `hello.nika`
-  on screen are the repository README's quick start, byte for byte, and the
-  capture ran `node demo.mts`. Lines 3 and 6 are edited to the server door's
-  options and back, as the capture's remote driver ran them:
-  `allowInsecureHttp` for plain HTTP to loopback, and an `idempotencyKey` in
-  place of `maxCostUsd`. Over HTTP the package refused the quick start's own
-  options, and the capture recorded those refusals.
+  with `NIKA_KEYCHAIN=off` and `NIKA_HARNESS_HOSTS=off`, running
+  `mock/echo`. `demo.mts` and `hello.nika` on screen are the repository
+  README's quick start, byte for byte, and the capture ran `node demo.mts`.
+  Lines 3 and 6 are edited to the server door's options and back, as the
+  capture's remote driver ran them: `allowInsecureHttp` for plain HTTP to
+  loopback, and an `idempotencyKey` in place of `maxCostUsd`. Over HTTP the
+  package refused the quick start's own options, and the capture recorded
+  those refusals.
 - **Drawn:** the cards, the package column, the lanes, the packets that travel
   them and the pacing. A run of `hello.nika` takes milliseconds; the clip
   takes 25 seconds and shows the two doors side by side, where the capture
   ran them one after the other.
 - **Rendered by** the engine repository's motion pipeline
-  ([`scripts/media/motion/intent-to-proof`](https://github.com/nika-open/nika/tree/4962e0cf5631ebb6ad69242b7a3d87e77a89ce15/scripts/media/motion/intent-to-proof)
-  at `4962e0cf5`, the merge of nika-open/nika#1936, where the clip and its capture script name `@nika-open/nika`),
-  which refuses to render when a captured fact changes; the render passed the
-  pipeline's strict readability audit. The capture
-  (`node scripts/media/capture/sdk-doors.mjs --version 0.125.2`) and the
-  render (`npm run clip -- sdk-doors`) ran from that commit, which also holds
-  the capture and these exports, and `media-sources.json` records the hashes
-  of the clip, its capture script and every capture file. This
+  ([`scripts/media/motion/intent-to-proof`](https://github.com/nika-open/nika/tree/26662fda81cfe721b8813b1a9ff0e885640ad2db/scripts/media/motion/intent-to-proof)
+  at the tag `v0.126.1` (`26662fda8`), whose clip and capture script are
+  those of nika-open/nika#1936), which refuses to render when a captured
+  fact changes; the render passed the pipeline's strict readability audit.
+  The capture (`node scripts/media/capture/sdk-doors.mjs --version 0.126.1`)
+  and the render (`npm run clip -- sdk-doors`) ran from a copy of that tree
+  taken with `git archive`. The copy of the capture script adds one line to
+  the environment it builds for its children, `NIKA_HARNESS_HOSTS: 'off'`,
+  so no engine process looks for or starts an agent host program. The
+  engine repository at that tag holds the 0.125.2 capture and exports;
+  `media-sources.json` records the hashes of the clip, of the capture
+  script at the tag and as it ran, and of every capture file. This
   repository keeps the outputs only: the GIF is 960×540 at 12.5 frames per
   second (its code is texture at that size), the MP4 is 1600×900 at 30, with
   readable code, and the still is the settled last frame.

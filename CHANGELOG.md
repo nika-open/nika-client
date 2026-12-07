@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- The recordings and the `sdk-doors` illustration under `media/` are
+  recorded again from the published 0.126.1 package and its bundled engine
+  `nika 0.126.1 (26662fda8)`; their captions, the README and the docs that
+  embed them name 0.126.1. The media renderer sets `NIKA_HARNESS_HOSTS=off`
+  for every scene, as the doors capture did: no engine process looks for or
+  starts an agent host program while the media are made.
+
 ## [0.126.1] - 2026-12-03
 
 ### Changed
