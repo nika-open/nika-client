@@ -1,12 +1,12 @@
-$ npm install @nika-open/nika@0.125.2
+$ npm install @nika-open/nika@0.126.1
 
-added 2 packages in 12s
+added 2 packages in 5s
 $ ls node_modules/@nika-open             # the client and its native engine
 nika                    nika-darwin-arm64
 $ ./node_modules/.bin/nika --version
-nika 0.125.2 (ae2d5f0b7)
+nika 0.126.1 (26662fda8)
 $ NIKA_KEYCHAIN=off ./node_modules/.bin/nika key init   # once per machine: a key that signs each run's record
-run-signing key minted · fingerprint ffbadc05215b3b2b
+run-signing key minted · fingerprint 62aed63f0641ecb2
   every run on this machine now seals its journal (verify: nika trace verify <file>)
 $
 

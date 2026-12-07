@@ -4,8 +4,8 @@
       "name": "sdk-quickstart",
       "sources": {
         "scripts/media/theme.tape": "cbd76c8daaae01d5de1700b876f11275093cc714573042f5014d8a75217db06e",
-        "scripts/media/sdk-quickstart.tape": "704735e4c03b4d47a65e416a88a361f2dee712c28d0757817a63e76152b3fd97",
-        "scripts/media/render.mjs": "ec1ef89d870dbb2bcc23005d28bd95755cfca5818247415cbf2b2adf1ea5c032",
+        "scripts/media/sdk-quickstart.tape": "1da8e14ce21c99db44fe0a5f70504ac9bacd1c3e35d5cacb2eff54cc50a4faca",
+        "scripts/media/render.mjs": "8b052209659f51dbb97455265b9a7ee107dca0dbcd1d09afebce2ea59f696065",
         "scripts/media/scenes/sdk-quickstart/package.json": "a2ce14262d6613f4d0c36b0d92d0a8fae9bb14197a7e063b91611b5b0b903ca3"
       },
       "readmeFiles": {
@@ -17,7 +17,7 @@
           "npm install @nika-open/nika",
           "NIKA_KEYCHAIN=off ./node_modules/.bin/nika key init   # once per machine: a key that signs each run's record"
         ],
-        "install": "added 2 packages in 9s",
+        "install": "added 2 packages in 5s",
         "installed": [
           "nika",
           "nika-darwin-arm64"
@@ -27,7 +27,7 @@
           "receipt verified"
         ]
       },
-      "renderSeconds": 116.1,
+      "renderSeconds": 73.8,
       "leftoverServersStopped": [],
       "terminal": {
         "rows": 23,
@@ -39,27 +39,27 @@
       ],
       "outputs": {
         "media/gifs/sdk-quickstart.gif": {
-          "bytes": 351402,
-          "sha256": "fbf9c7e548c2ea7e517be81c53f714d3f590e9a3a79ad31517b411ca15dcbec3",
+          "bytes": 351289,
+          "sha256": "778c52bc78dd8fdf5a91d9f37a215f08dcda69ee9e5285f2cbdfcf1b3e16049a",
           "codec": "gif",
           "pixFmt": "bgra",
           "width": 1600,
           "height": 900,
-          "frames": 258,
-          "frameRate": "20/3",
-          "durationSeconds": 41.16,
+          "frames": 246,
+          "frameRate": "25/3",
+          "durationSeconds": 31.44,
           "audioStreams": 0
         },
         "media/videos/sdk-quickstart.mp4": {
-          "bytes": 383412,
-          "sha256": "2b63906a040d1934d4cd50191db3f392653d7e9f1c10ec43866252cd9c8271fb",
+          "bytes": 269289,
+          "sha256": "54d9f0ade3552bf336477c522e4fe5384bcf83d7a8c3d96b56c6339ed74d3a9f",
           "codec": "h264",
           "pixFmt": "yuv420p",
           "width": 1600,
           "height": 900,
-          "frames": 1029,
+          "frames": 786,
           "frameRate": "25/1",
-          "durationSeconds": 41.16,
+          "durationSeconds": 31.44,
           "audioStreams": 0,
           "faststart": true
         },
@@ -71,18 +71,18 @@
           "quantized": true
         },
         "media/transcripts/sdk-quickstart.txt": {
-          "bytes": 1615,
-          "sha256": "21373ac71409a10a485fe02c8e60f51fc16138027c071590e79fdd5da9311711"
+          "bytes": 1614,
+          "sha256": "786bc2a85640cd1b68ecc43da2f380ccffc525844a499714dc8c7bd0977670cc"
         }
       },
-      "renderedAt": "2026-11-26T17:41:49.325Z"
+      "renderedAt": "2026-12-07T10:13:22.688Z"
     },
     "sdk-events": {
       "name": "sdk-events",
       "sources": {
         "scripts/media/theme.tape": "cbd76c8daaae01d5de1700b876f11275093cc714573042f5014d8a75217db06e",
         "scripts/media/sdk-events.tape": "c13910c5d7cde58719ddf97c0a4c5af361170ad6de52e72db6bc10149fe26567",
-        "scripts/media/render.mjs": "ec1ef89d870dbb2bcc23005d28bd95755cfca5818247415cbf2b2adf1ea5c032",
+        "scripts/media/render.mjs": "8b052209659f51dbb97455265b9a7ee107dca0dbcd1d09afebce2ea59f696065",
         "scripts/media/scenes/sdk-events/brief.nika": "7fab820a81c35dae00d9aa2fcc3dbc22c415bacd380c6f513c0ef1116c2fb231",
         "scripts/media/scenes/sdk-events/watch.mts": "823a6d6604d0e0209dbb86533de43b7df550a1a1598a8fbef9258edff0c657c2",
         "scripts/media/scenes/sdk-quickstart/package.json": "a2ce14262d6613f4d0c36b0d92d0a8fae9bb14197a7e063b91611b5b0b903ca3"
@@ -99,17 +99,17 @@
           "0.0s  task.completed  audience",
           "0.0s  task.started    risks",
           "0.0s  task.completed  risks",
-          "2.2s  task.started    review",
-          "2.2s  engine.event    (permit_checked)",
-          "2.2s  task.completed  review",
-          "2.2s  task.started    brief",
-          "2.3s  task.completed  brief",
-          "2.3s  engine.event    (workflow_completed)",
-          "2.3s  run.settled     succeeded"
+          "2.0s  task.started    review",
+          "2.0s  engine.event    (permit_checked)",
+          "2.0s  task.completed  review",
+          "2.0s  task.started    brief",
+          "2.0s  task.completed  brief",
+          "2.0s  engine.event    (workflow_completed)",
+          "2.0s  run.settled     succeeded"
         ],
-        "reviewStartedAt": 2.2
+        "reviewStartedAt": 2
       },
-      "renderSeconds": 61.8,
+      "renderSeconds": 41.8,
       "leftoverServersStopped": [],
       "terminal": {
         "rows": 23,
@@ -121,27 +121,27 @@
       ],
       "outputs": {
         "media/gifs/sdk-events.gif": {
-          "bytes": 302860,
-          "sha256": "cd77abf2cfe3aabbed3b9a9e6b0f22cc007775ba3f61e93583882cd2c4c29cf3",
+          "bytes": 305466,
+          "sha256": "b802f6cc5cd0793b84cfbf8e86988b0b1880ccc43b8464b8200f919c60980d53",
           "codec": "gif",
           "pixFmt": "bgra",
           "width": 1600,
           "height": 900,
-          "frames": 85,
-          "frameRate": "5/1",
-          "durationSeconds": 17.32,
+          "frames": 86,
+          "frameRate": "100/19",
+          "durationSeconds": 16.4,
           "audioStreams": 0
         },
         "media/videos/sdk-events.mp4": {
-          "bytes": 220394,
-          "sha256": "e08fb8e00a208815acd9cb5816d0311a1c2be862aa79c9c54aaa2689427d63c0",
+          "bytes": 218612,
+          "sha256": "29b52addf325f76e0df54a34dd47004ea923d32b1cb4efb1ae5a9bec906e4d25",
           "codec": "h264",
           "pixFmt": "yuv420p",
           "width": 1600,
           "height": 900,
-          "frames": 433,
+          "frames": 410,
           "frameRate": "25/1",
-          "durationSeconds": 17.32,
+          "durationSeconds": 16.4,
           "audioStreams": 0,
           "faststart": true
         },
@@ -157,14 +157,14 @@
           "sha256": "61e87af96ba1f3ee4455a2dd357baece54d8d4e6585c3e2e13a6241a6eb8a275"
         }
       },
-      "renderedAt": "2026-11-26T17:43:17.604Z"
+      "renderedAt": "2026-12-07T10:14:19.326Z"
     },
     "sdk-admitted-executed-sealed": {
       "name": "sdk-admitted-executed-sealed",
       "sources": {
         "scripts/media/theme.tape": "cbd76c8daaae01d5de1700b876f11275093cc714573042f5014d8a75217db06e",
         "scripts/media/sdk-admitted-executed-sealed.tape": "12d56994a854c68718c90302e6de1292e2ebc853d12e353cc37b508c40b664a4",
-        "scripts/media/render.mjs": "ec1ef89d870dbb2bcc23005d28bd95755cfca5818247415cbf2b2adf1ea5c032",
+        "scripts/media/render.mjs": "8b052209659f51dbb97455265b9a7ee107dca0dbcd1d09afebce2ea59f696065",
         "scripts/media/scenes/sdk-admitted-executed-sealed/fixed/list-files.nika": "88219c073cd2ff99a582a17c0be5a93a9605c7e7d998fee9a71323d2532d8d5d",
         "scripts/media/scenes/sdk-admitted-executed-sealed/gate.mts": "5105d93296946fe0f5f30c980ffcf3193dcb2944867e43f747b38ed16432b1cf",
         "scripts/media/scenes/sdk-admitted-executed-sealed/list-files.nika": "04424095f94e26fc6a1af98ebc52f5be75b9fff82c29a6777406ed7d5b89bf7e",
@@ -189,20 +189,20 @@
         ],
         "unsealed": [
           "run      succeeded · mock(echo) · Say hello from the Nika SDK.",
-          "receipt  sealed false · 5 events · head 7c605cbcd4de…",
+          "receipt  sealed false · 5 events · head 6048e8137f1b…",
           "verify   not verified · invalid · receipt_mismatch"
         ],
         "sealed": [
           "run      succeeded · mock(echo) · Say hello from the Nika SDK.",
-          "receipt  sealed true · 6 events · head 7e69ded57f99…",
+          "receipt  sealed true · 6 events · head 7a7bff7b2910…",
           "verify   verified"
         ],
         "broken": [
           "verify   not verified · invalid",
-          "engine   BROKEN at line 5 — recorded chain 1ae7b8a12664e3e9 · computed ddba72059250e4c1"
+          "engine   BROKEN at line 5 — recorded chain 9f348cac74d358d1 · computed a025d5c297ceba5b"
         ]
       },
-      "renderSeconds": 130.1,
+      "renderSeconds": 88.9,
       "leftoverServersStopped": [],
       "terminal": {
         "rows": 23,
@@ -215,27 +215,27 @@
       ],
       "outputs": {
         "media/gifs/sdk-admitted-executed-sealed.gif": {
-          "bytes": 407972,
-          "sha256": "b4541cff637f524140bdd46db1c74f11c34fbef4e1449f87c63a2521e86f1171",
+          "bytes": 413625,
+          "sha256": "e194c8dbb4256f4a12e85d8b6b7cf043181b2322fd690796446414494df4c7cf",
           "codec": "gif",
           "pixFmt": "bgra",
           "width": 1600,
           "height": 900,
-          "frames": 364,
+          "frames": 368,
           "frameRate": "10/1",
-          "durationSeconds": 40,
+          "durationSeconds": 38.96,
           "audioStreams": 0
         },
         "media/videos/sdk-admitted-executed-sealed.mp4": {
-          "bytes": 387913,
-          "sha256": "2be01f518110e31a48f82ef6271108e0668e8574e52ebd8d66a15851dac73d34",
+          "bytes": 350692,
+          "sha256": "f662e368889e1da212a31fa47c82917c03e0e4f82bdbdb20e57a396c26e82ecb",
           "codec": "h264",
           "pixFmt": "yuv420p",
           "width": 1600,
           "height": 900,
-          "frames": 1000,
+          "frames": 974,
           "frameRate": "25/1",
-          "durationSeconds": 40,
+          "durationSeconds": 38.96,
           "audioStreams": 0,
           "faststart": true
         },
@@ -247,25 +247,25 @@
           "quantized": true
         },
         "media/stills/sdk-admitted-executed-sealed.png": {
-          "bytes": 77268,
-          "sha256": "fc39c6dee0548d3ff65f135fd53dca382916ee7c146b389e46ad62fb84b36ca8",
+          "bytes": 75980,
+          "sha256": "f54899149d5a1c1f2d1e1c9ecb931cd653f0000b463b1897faa32344266575b7",
           "width": 1600,
           "height": 900,
           "quantized": true
         },
         "media/transcripts/sdk-admitted-executed-sealed.txt": {
           "bytes": 1835,
-          "sha256": "22f48d6178ec1b23a36f003fa444ea3d4ba6c5178a3abea0e5b4efe605c5d339"
+          "sha256": "f02c29f8f5de95466ba216d01d87e3e79205319b385ed0faea6795280edf8010"
         }
       },
-      "renderedAt": "2026-11-26T17:45:55.483Z"
+      "renderedAt": "2026-12-07T10:16:01.277Z"
     },
     "sdk-compile": {
       "name": "sdk-compile",
       "sources": {
         "scripts/media/theme.tape": "cbd76c8daaae01d5de1700b876f11275093cc714573042f5014d8a75217db06e",
         "scripts/media/sdk-compile.tape": "5eae2ab6710bf2381c7e270d9a1fb013e12203d9d0c5318238ab33e65c0e9bcb",
-        "scripts/media/render.mjs": "ec1ef89d870dbb2bcc23005d28bd95755cfca5818247415cbf2b2adf1ea5c032",
+        "scripts/media/render.mjs": "8b052209659f51dbb97455265b9a7ee107dca0dbcd1d09afebce2ea59f696065",
         "scripts/media/scenes/sdk-compile/author.mts": "17eea13d42514f3b1ec3d423df0847c8cc9c31a334e413b282bc51d71f76af97",
         "scripts/media/scenes/sdk-compile/inbox/retro.md": "eee62a420f4b6ae3344f605b54850cde65983243dd6d46adc5844d516c2fa743",
         "scripts/media/scenes/sdk-compile/inbox/standup.md": "aa16598a402828161aa9f4d3e88e5a7985ae32da8a293d6375eb36e35a3dcbb5",
@@ -311,7 +311,7 @@
           "tasks:"
         ]
       },
-      "renderSeconds": 79.1,
+      "renderSeconds": 43.2,
       "leftoverServersStopped": [],
       "terminal": {
         "rows": 23,
@@ -323,27 +323,27 @@
       ],
       "outputs": {
         "media/gifs/sdk-compile.gif": {
-          "bytes": 258890,
-          "sha256": "9f627995a62509a712303d0bbe22a4f03709d9e8c76116bb9dc2d89f9cf64410",
+          "bytes": 259950,
+          "sha256": "551daa5a0fecab89a0a9932ce98d063003535ff3c9b44af388452394fd90e1fc",
           "codec": "gif",
           "pixFmt": "bgra",
           "width": 1600,
           "height": 900,
           "frames": 171,
           "frameRate": "100/11",
-          "durationSeconds": 20.36,
+          "durationSeconds": 19.4,
           "audioStreams": 0
         },
         "media/videos/sdk-compile.mp4": {
-          "bytes": 193899,
-          "sha256": "fcd7040d5480a27fc0d068df3851e1b9a576d41113db8295aa4181aadff26eaf",
+          "bytes": 205467,
+          "sha256": "b983ab1bacdb10bbd098a281789d03c4f433dc2f55a9de628e5adc6f3d6f97ae",
           "codec": "h264",
           "pixFmt": "yuv420p",
           "width": 1600,
           "height": 900,
-          "frames": 509,
+          "frames": 485,
           "frameRate": "25/1",
-          "durationSeconds": 20.36,
+          "durationSeconds": 19.4,
           "audioStreams": 0,
           "faststart": true
         },
@@ -359,14 +359,14 @@
           "sha256": "1b57cf34d16b9478146acac8d3cf5f91b8788bd4ff14197f240d6f78ff97c971"
         }
       },
-      "renderedAt": "2026-11-26T17:47:45.593Z"
+      "renderedAt": "2026-12-07T10:16:56.128Z"
     },
     "sdk-remote": {
       "name": "sdk-remote",
       "sources": {
         "scripts/media/theme.tape": "cbd76c8daaae01d5de1700b876f11275093cc714573042f5014d8a75217db06e",
         "scripts/media/sdk-remote.tape": "d513fdacda80e485db492ddf477e7bf4ac413b508f159532d519ef09737ee535",
-        "scripts/media/render.mjs": "ec1ef89d870dbb2bcc23005d28bd95755cfca5818247415cbf2b2adf1ea5c032",
+        "scripts/media/render.mjs": "8b052209659f51dbb97455265b9a7ee107dca0dbcd1d09afebce2ea59f696065",
         "scripts/media/scenes/sdk-remote/remote.mts": "aa1136d1d547d785628a4fb86dbfde74a124f3766ff41188ec7c6b111e112ed5",
         "scripts/media/scenes/sdk-quickstart/package.json": "a2ce14262d6613f4d0c36b0d92d0a8fae9bb14197a7e063b91611b5b0b903ca3"
       },
@@ -374,9 +374,9 @@
         "hello.nika": "00489ec5d64d0152863d9ed622022c77bf20e81a2c5f302492f0ee0bef63453b"
       },
       "preflight": {
-        "healthAfterMs": 681,
+        "healthAfterMs": 232,
         "health": {
-          "engineVersion": "0.125.2",
+          "engineVersion": "0.126.1",
           "machineProtocolVersion": 2,
           "supportedCapabilities": [
             "check",
@@ -408,7 +408,7 @@
           "bad token 401 unauthorized"
         ]
       },
-      "renderSeconds": 75.3,
+      "renderSeconds": 63.9,
       "leftoverServersStopped": [],
       "terminal": {
         "rows": 23,
@@ -420,78 +420,78 @@
       ],
       "outputs": {
         "media/gifs/sdk-remote.gif": {
-          "bytes": 356018,
-          "sha256": "53b0ad41621f6cf592ef0023e2cd0134e8493c860b27ab41eef50a2fda891fde",
+          "bytes": 354225,
+          "sha256": "cfcccb0f95bc606eaedab3e3312b6648dce53acbce91f609d1e4823ab3c0a314",
           "codec": "gif",
           "pixFmt": "bgra",
           "width": 1600,
           "height": 900,
-          "frames": 395,
+          "frames": 385,
           "frameRate": "100/7",
-          "durationSeconds": 31.04,
+          "durationSeconds": 28.56,
           "audioStreams": 0
         },
         "media/videos/sdk-remote.mp4": {
-          "bytes": 365689,
-          "sha256": "734bd5af21c9fb236df349dbda266e2d4a26fe8f762762980bc57b82c08af474",
+          "bytes": 325307,
+          "sha256": "4e7ad34ea719795df2555937f167fae9000ecdc51fdfc16489e02ba83d17af2d",
           "codec": "h264",
           "pixFmt": "yuv420p",
           "width": 1600,
           "height": 900,
-          "frames": 776,
+          "frames": 714,
           "frameRate": "25/1",
-          "durationSeconds": 31.04,
+          "durationSeconds": 28.56,
           "audioStreams": 0,
           "faststart": true
         },
         "media/stills/sdk-remote.png": {
-          "bytes": 31437,
-          "sha256": "d0d8e030bc266e4aaa10a3b210fd01269a16c78263ab4e8c602a26aae37c5308",
+          "bytes": 32368,
+          "sha256": "5096929d8fec9f671c6a62d81b28f2c9aa651c2042a09f79a6b06654e8d6ba66",
           "width": 1600,
           "height": 900,
           "quantized": true
         },
         "media/transcripts/sdk-remote.txt": {
-          "bytes": 1228,
-          "sha256": "346f26f41a02a2daa1f7d42d6144115b6498ef165b816624810db9cb2f889292"
+          "bytes": 1227,
+          "sha256": "3bc788714233fe7bf8f92a02779928e1a4510d1792dfed1b214849517d5b118b"
         }
       },
-      "renderedAt": "2026-11-26T17:49:33.203Z"
+      "renderedAt": "2026-12-07T10:18:10.971Z"
     }
   },
   "package": {
     "name": "@nika-open/nika",
-    "version": "0.125.2",
+    "version": "0.126.1",
     "registry": "https://registry.npmjs.org/",
-    "resolved": "https://registry.npmjs.org/@nika-open/nika/-/nika-0.125.2.tgz",
-    "integrity": "sha512-+B8kY0vhDJrbNsjXBfJJLDVXobU9BLOIzpUBWHMNkbpRGsUoNvEOAWYTIiZtR0V8+JclqnT5uUvYYBkgGp3MUg==",
+    "resolved": "https://registry.npmjs.org/@nika-open/nika/-/nika-0.126.1.tgz",
+    "integrity": "sha512-2FVGIrZwNx7HUgeiM6ksX8AtmXCMYRijOBlZSWyU9LiiwkbsqZIax08wbQ7LZiJYvYlaYqqYL0o0kSzPz4cGLw==",
     "readme": {
-      "file": "@nika-open/nika@0.125.2/README.md",
-      "sha256": "a3e98bd69f714bcf688305e2c3268a165820bfa566ab10066785ab3ef88a34bb",
+      "file": "@nika-open/nika@0.126.1/README.md",
+      "sha256": "19620562ffe5f9d620907582624212ea985c3b7827ccee070ba086d704d2b72e",
       "sameQuickStartPrograms": true
     },
     "payload": {
       "name": "@nika-open/nika-darwin-arm64",
-      "version": "0.125.2",
-      "integrity": "sha512-iSB0FugPcncLb0pjq4t4796Cjc8se3qXjrgjMEqw0sGpESV5g81G7jJCloXgY756WCGg3D9gGYGyZMoc2B927g==",
-      "executableSha256": "82c128ecd4a05397913381e8b04809fe1fe9c51bf3003d2291413ff811d68e2f",
+      "version": "0.126.1",
+      "integrity": "sha512-Hfpm/iWCGbqDKBHnIO7WeZ7SaeXZnV82J7U/2YHRjT2zKeYnnHRNtdYswQ6rHLpEl9wZSx0CSRUiVGmLzLdlwA==",
+      "executableSha256": "6f9ff7e4db16334cfee67b9adf2b4a49f543f0172eec38d98751457563e2c102",
       "matchesIntegrityJson": true,
       "releaseAsset": {
-        "file": "nika-macos-arm64-0.125.2.tar.gz",
-        "sha256": "fcd162d05c650ce43fa4650ed180b2d38eec90f26139a6034fd7a64705fbc86e"
+        "file": "nika-macos-arm64-0.126.1.tar.gz",
+        "sha256": "e5f4d4291dd03369e980e183b22a328ba9d5337c37430bff851274a448e1b477"
       },
       "source": {
         "repository": "https://github.com/nika-open/nika",
-        "tag": "v0.125.2",
-        "commit": "ae2d5f0b7f0e289f78780015c38f100dac5a1250",
-        "releaseAsset": "nika-macos-arm64-0.125.2.tar.gz",
-        "sourceArchive": "https://github.com/nika-open/nika/archive/refs/tags/v0.125.2.tar.gz"
+        "tag": "v0.126.1",
+        "commit": "26662fda81cfe721b8813b1a9ff0e885640ad2db",
+        "releaseAsset": "nika-macos-arm64-0.126.1.tar.gz",
+        "sourceArchive": "https://github.com/nika-open/nika/archive/refs/tags/v0.126.1.tar.gz"
       }
     },
     "engine": {
-      "engineVersion": "0.125.2",
-      "buildSha": "ae2d5f0b7",
-      "specSha": "810bb194a6bdbf3d7e4a5d3c4339a53edf47cac5",
+      "engineVersion": "0.126.1",
+      "buildSha": "26662fda8",
+      "specSha": "93188b7ef3f777707775815dece4f5efb5d1e265",
       "machineProtocolVersion": 2,
       "supportedCapabilities": [
         "check",
@@ -530,6 +530,7 @@
       "LANG",
       "TERM",
       "NIKA_KEYCHAIN",
+      "NIKA_HARNESS_HOSTS",
       "NPM_CONFIG_UPDATE_NOTIFIER",
       "NPM_CONFIG_FUND",
       "NPM_CONFIG_AUDIT"
@@ -560,7 +561,7 @@
     },
     "model": "mock/echo (offline rehearsal, no key, no network)"
   },
-  "generatedAt": "2026-11-26T17:49:33.479Z",
+  "generatedAt": "2026-12-07T10:18:11.179Z",
   "motion": {
     "sdk-doors": {
       "kind": "illustration",

@@ -18,8 +18,8 @@ $
 ── screen cleared ──
 
 $ diff -u list-files.nika fixed/list-files.nika
---- list-files.nika     2026-11-26 21:43:31
-+++ fixed/list-files.nika       2026-11-26 21:43:31
+--- list-files.nika     2026-12-07 11:14:26
++++ fixed/list-files.nika       2026-12-07 11:14:26
 @@ -1,6 +1,7 @@
  nika: list-files
  model: mock/echo
@@ -38,18 +38,18 @@ $
 
 $ node prove.mts                     # this machine has no signing key yet
 run      succeeded · mock(echo) · Say hello from the Nika SDK.
-receipt  sealed false · 5 events · head 1fed182ad3f4…
+receipt  sealed false · 5 events · head acc6214e73ae…
 verify   not verified · invalid · receipt_mismatch
 $ NIKA_KEYCHAIN=off ./node_modules/.bin/nika key init   # quick start, step 1
-run-signing key minted · fingerprint a0f45f2d063d09c2
+run-signing key minted · fingerprint e62183efeb441123
   every run on this machine now seals its journal (verify: nika trace verify <file>)
 $ node prove.mts
 run      succeeded · mock(echo) · Say hello from the Nika SDK.
-receipt  sealed true · 6 events · head ccb6b947a892…
+receipt  sealed true · 6 events · head 4e350a54afb0…
 verify   verified
 $ node tamper.mts
-changed one byte on line 4 of .nika/traces/2026-11-26T17-44-25Z-a44a.ndjson
+changed one byte on line 4 of .nika/traces/2026-12-07T10-15-09Z-559b.ndjson
 $ node verify.mts                             # later, from the receipt you stored
 verify   not verified · invalid
-engine   BROKEN at line 5 — recorded chain 01897e9196f195d0 · computed 4eee5b245c407826
+engine   BROKEN at line 5 — recorded chain be576a183a9b9e64 · computed 83f38c53b4defb27
 $
