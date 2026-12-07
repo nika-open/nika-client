@@ -60,9 +60,9 @@ const ROOT = dirname(dirname(HERE));
 const MEDIA = join(ROOT, 'media');
 const PROJECTS = process.env.SDK_MEDIA_PROJECTS ?? join(tmpdir(), 'nika-sdk-media');
 const PACKAGE = '@nika-open/nika';
-const VERSION = process.env.SDK_MEDIA_VERSION ?? '0.125.2';
+const VERSION = process.env.SDK_MEDIA_VERSION ?? '0.126.1';
 // The captions name this exact build: a package that bundles another one is refused.
-const ENGINE_BUILD = process.env.SDK_MEDIA_BUILD ?? 'ae2d5f0b7';
+const ENGINE_BUILD = process.env.SDK_MEDIA_BUILD ?? '26662fda8';
 const ENGINE_VERSION_LINE = `nika ${VERSION} (${ENGINE_BUILD})`;
 const HOST_PAYLOAD = `nika-${platform()}-${arch()}`;
 const TAPES = ['sdk-quickstart', 'sdk-events', 'sdk-admitted-executed-sealed', 'sdk-compile', 'sdk-remote'];
@@ -106,6 +106,8 @@ function cleanEnv(home, extra = {}) {
     LANG: 'en_US.UTF-8',
     TERM: 'xterm-256color',
     NIKA_KEYCHAIN: 'off',
+    // No host program (an agent CLI on this machine) is looked for or started.
+    NIKA_HARNESS_HOSTS: 'off',
     NPM_CONFIG_UPDATE_NOTIFIER: 'false',
     NPM_CONFIG_FUND: 'false',
     NPM_CONFIG_AUDIT: 'false',
