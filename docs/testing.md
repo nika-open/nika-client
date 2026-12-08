@@ -163,7 +163,10 @@ evidence. A failed or skipped lane stays named; it is not rounded into a pass.
 The release ceremony is deliberately two-step, and a publication runs from its
 release tag. `release-tag.yml`, dispatched on `main`, tags the merged train's
 commit `v<version>` (or reuses a tag that already names it, and refuses one
-that names another commit), then dispatches `release.yml` on that tag. On `main`,
+that names another commit), then dispatches `release.yml` on that tag. It
+creates the tag only after a dry run of `release.yml` for that version has
+passed on the same commit; when none has, it starts one on `main` and waits
+for it, so a train that cannot prepare leaves no tag. On `main`,
 `release.yml` only dry-runs; a publication requires `refs/tags/v<version>`
 naming the dispatched commit, on `main`, so the npm provenance of every package
 names the release tag. `release.yml` validates the
@@ -184,8 +187,25 @@ prepared tarball integrity and fetched registry bytes match; errors other than
 an explicit registry 404 refuse publication. `release-finalize.yml` refuses to
 create the GitHub Release until the release tag names the prepared commit, all
 five exact versions are publicly observable on npm and every published manifest
-carries the same prepared commit and version. Rerunning a failed publication
-reuses its tag; a change to the train's code ships as the next version.
+carries the same prepared commit and version.
+
+### Resuming a stopped train
+
+- **The dry run fails.** No tag exists. Fix `main`; the next dispatch of
+  `release-tag.yml`, by hand or from the daily `release-heal.yml`, dry-runs
+  the new commit and tags it once that run passes.
+- **The publication fails after the tag, for a reason outside the code** (a
+  registry or runner error). Dispatch `release.yml` on the existing tag:
+  `gh workflow run release.yml --ref v<version> -f version=<version>`. A
+  package already published with the same bytes is accepted, so a partial
+  publication resumes where it stopped. Once `main` has moved,
+  `release-tag.yml` cannot do this: it refuses a tag that names another
+  commit.
+- **The tagged commit cannot publish without a code change.** While no
+  package of that version is on npm, delete the tag
+  (`gh api -X DELETE repos/nika-open/nika-client/git/refs/tags/v<version>`)
+  and dispatch `release-tag.yml` on the fixed `main`. Once one package of that
+  version is on npm, the tag stays and the change ships as the next version.
 
 ## One-door parity and process supervision
 

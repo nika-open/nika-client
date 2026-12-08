@@ -37,7 +37,21 @@ async function scratchDir(prefix) {
 const MAIN_SHA = 'a'.repeat(40);
 const OTHER_SHA = 'b'.repeat(40);
 
-async function tagTrain({ version, repoVersion = version, taggedSha }) {
+/* A run of release.yml as the runs API lists it. */
+function run(id, { status = 'completed', conclusion = null, title = 'Release 0.127.0 (dry run)', sha = MAIN_SHA, branch = 'main' } = {}) {
+  return {
+    id,
+    status,
+    conclusion: status === 'completed' ? conclusion : null,
+    display_title: title,
+    head_sha: sha,
+    head_branch: branch,
+    html_url: `https://github.com/nika-open/nika-client/actions/runs/${id}`,
+  };
+}
+
+/* `listings` are the successive answers of the runs API, the last repeated. */
+async function tagTrain({ version, repoVersion = version, taggedSha, listings = [[]], mainSha = MAIN_SHA, polls = 3 }) {
   const dir = await scratchDir('nika-release-tag-');
   const gh = [
     '#!/bin/sh',
@@ -46,6 +60,11 @@ async function tagTrain({ version, repoVersion = version, taggedSha }) {
     '  "api repos/nika-open/nika-client/commits/tags/"*)',
     '    [ -n "$FAKE_TAGGED_SHA" ] || exit 1',
     '    printf "%s\\n" "$FAKE_TAGGED_SHA" ;;',
+    '  "api repos/nika-open/nika-client/actions/workflows/release.yml/runs?"*)',
+    '    n=$(( $(cat "$LISTED") + 1 )); printf "%s\\n" "$n" > "$LISTED"',
+    '    line=$(sed -n "${n}p" "$LISTINGS"); [ -n "$line" ] || line=$(tail -n 1 "$LISTINGS")',
+    '    printf "%s\\n" "$line" ;;',
+    '  "api repos/nika-open/nika-client/commits/main") printf "%s\\n" "$FAKE_MAIN_SHA" ;;',
     '  "api repos/nika-open/nika-client/git/refs") ;;',
     '  "workflow run") ;;',
     '  *) exit 64 ;;',
@@ -55,6 +74,12 @@ async function tagTrain({ version, repoVersion = version, taggedSha }) {
   await writeFile(path.join(dir, 'gh'), `${gh}\n`, { mode: 0o755 });
   await writeFile(path.join(dir, 'node'), `${node}\n`, { mode: 0o755 });
   await writeFile(path.join(dir, 'package.json'), JSON.stringify({ version: repoVersion }));
+  const listingsFile = path.join(dir, 'listings');
+  await writeFile(listingsFile, listings
+    .map((runs) => JSON.stringify({ total_count: runs.length, workflow_runs: runs }))
+    .join('\n') + '\n');
+  const listed = path.join(dir, 'listed');
+  await writeFile(listed, '0\n');
   const log = path.join(dir, 'calls');
   await writeFile(log, '');
   const summary = path.join(dir, 'summary');
@@ -67,7 +92,12 @@ async function tagTrain({ version, repoVersion = version, taggedSha }) {
       GITHUB_SHA: MAIN_SHA,
       GITHUB_STEP_SUMMARY: summary,
       VERSION: version,
+      DRY_RUN_POLL_SECONDS: '0',
+      DRY_RUN_POLLS: String(polls),
       FAKE_TAGGED_SHA: taggedSha ?? '',
+      FAKE_MAIN_SHA: mainSha,
+      LISTINGS: listingsFile,
+      LISTED: listed,
       CALL_LOG: log,
     },
     encoding: 'utf8',
@@ -77,16 +107,103 @@ async function tagTrain({ version, repoVersion = version, taggedSha }) {
 }
 
 const lookup = 'api repos/nika-open/nika-client/commits/tags/v0.127.0 --jq .sha';
+const listRuns = `api repos/nika-open/nika-client/actions/workflows/release.yml/runs?event=workflow_dispatch&branch=main&head_sha=${MAIN_SHA}&per_page=100`;
+const mainHead = 'api repos/nika-open/nika-client/commits/main --jq .sha';
+const dryRun = 'workflow run release.yml --repo nika-open/nika-client --ref main -f version=0.127.0 -f dry_run=true';
+const createTag = `api repos/nika-open/nika-client/git/refs -f ref=refs/tags/v0.127.0 -f sha=${MAIN_SHA}`;
 const dispatch = 'workflow run release.yml --repo nika-open/nika-client --ref v0.127.0 -f version=0.127.0';
 
-test('an untagged train is tagged at its main commit, then released from the tag', async () => {
-  const result = await tagTrain({ version: '0.127.0' });
+test('a train whose dry run passed on its commit is tagged there, then released from the tag', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    listings: [[run(7, { conclusion: 'failure' }), run(9, { conclusion: 'success' })]],
+  });
   expect(result.status, result.stderr + result.stdout).toBe(0);
-  expect(result.calls).toEqual([
-    lookup,
-    `api repos/nika-open/nika-client/git/refs -f ref=refs/tags/v0.127.0 -f sha=${MAIN_SHA}`,
-    dispatch,
-  ]);
+  expect(result.calls).toEqual([lookup, listRuns, createTag, dispatch]);
+});
+
+test('a train with no dry run starts one on main and is tagged once it passes', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    listings: [[], [], [run(11, { status: 'in_progress' })], [run(11, { conclusion: 'success' })]],
+  });
+  expect(result.status, result.stderr + result.stdout).toBe(0);
+  expect(result.stdout).toContain(`started a dry run of 0.127.0 on ${MAIN_SHA}`);
+  expect(result.calls).toEqual([lookup, listRuns, mainHead, dryRun, listRuns, listRuns, listRuns, createTag, dispatch]);
+});
+
+test('an earlier failed dry run is not the verdict: a new one is started and awaited', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    listings: [
+      [run(7, { conclusion: 'failure' })],
+      [run(7, { conclusion: 'failure' }), run(12, { status: 'in_progress' })],
+      [run(7, { conclusion: 'failure' }), run(12, { conclusion: 'success' })],
+    ],
+  });
+  expect(result.status, result.stderr + result.stdout).toBe(0);
+  expect(result.calls).toEqual([lookup, listRuns, mainHead, dryRun, listRuns, listRuns, createTag, dispatch]);
+});
+
+test('a dry run already in progress is awaited, not started again', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    listings: [[run(11, { status: 'queued' })], [run(11, { conclusion: 'success' })]],
+  });
+  expect(result.status, result.stderr + result.stdout).toBe(0);
+  expect(result.calls).toEqual([lookup, listRuns, listRuns, createTag, dispatch]);
+});
+
+test('a dry run that fails leaves no tag and starts no release', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    listings: [[run(7, { conclusion: 'failure' })], [run(7, { conclusion: 'failure' }), run(13, { conclusion: 'failure' })]],
+  });
+  expect(result.status).toBe(1);
+  expect(result.stdout).toContain(
+    `the dry run of 0.127.0 on ${MAIN_SHA} did not pass, so v0.127.0 is not created: https://github.com/nika-open/nika-client/actions/runs/13`,
+  );
+  expect(result.calls).toEqual([lookup, listRuns, mainHead, dryRun, listRuns]);
+});
+
+test('a dry run that never finishes leaves no tag once the polls run out', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    listings: [[run(11, { status: 'in_progress' })]],
+    polls: 2,
+  });
+  expect(result.status).toBe(1);
+  expect(result.stdout).toContain(`no dry run of 0.127.0 passed on ${MAIN_SHA} in time, so v0.127.0 is not created`);
+  expect(result.calls).toEqual([lookup, listRuns, listRuns, listRuns]);
+});
+
+test.each([
+  ['another version', { title: 'Release 0.126.1 (dry run)' }],
+  ['a publication run', { title: 'Release 0.127.0' }],
+  ['another commit', { sha: OTHER_SHA }],
+  ['another branch', { branch: 'v0.127.0' }],
+])('a green run of %s does not stand for this dry run', async (_label, other) => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    listings: [[run(5, { conclusion: 'success', ...other })]],
+    polls: 1,
+  });
+  expect(result.status).toBe(1);
+  expect(result.calls).toEqual([lookup, listRuns, mainHead, dryRun, listRuns]);
+});
+
+test('main that moved past the dispatched commit starts no dry run and no tag', async () => {
+  const result = await tagTrain({ version: '0.127.0', mainSha: OTHER_SHA });
+  expect(result.status).toBe(1);
+  expect(result.stdout).toContain(`main moved to ${OTHER_SHA}; dispatch release-tag.yml again for that commit`);
+  expect(result.calls).toEqual([lookup, listRuns, mainHead]);
+});
+
+test('the dry run is found by the run-name release.yml gives it', () => {
+  expect(releaseWorkflow).toContain(
+    "run-name: \"Release ${{ inputs.version }}${{ inputs.dry_run && ' (dry run)' || '' }}\"\n",
+  );
+  expect(tagScript).toContain('--arg title "Release $VERSION (dry run)"');
 });
 
 test('a tag that already names the main commit is reused', async () => {

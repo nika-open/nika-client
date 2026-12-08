@@ -15,7 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `refs/tags/v<version>`. On `main`, `release.yml` only dry-runs, and it
   publishes only when the tag names the dispatched commit on `main`.
   `release-heal.yml` dispatches `release-tag.yml`, and `release-finalize.yml`
-  creates the GitHub Release on the existing tag instead of creating it.
+  creates the GitHub Release on the existing tag instead of creating the tag.
+- **The release tag waits for a passing dry run.** `release-tag.yml` creates
+  `v<version>` only once a dry run of `release.yml` for that version has
+  passed on the same commit. When none has, it starts one on `main` and waits
+  for it. A train that cannot prepare leaves no tag, so the fixed `main` is
+  tagged instead. `release.yml` names each run after its version and marks a
+  dry run, which is how the tag workflow finds it. `docs/testing.md` says how
+  to resume a stopped train.
 
 ### Documentation
 
