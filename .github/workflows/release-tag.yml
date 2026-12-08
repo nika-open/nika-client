@@ -2,8 +2,15 @@ name: release-tag
 
 # A publication starts here. The merged train's main commit receives its
 # release tag first, then Release runs from that tag, so the npm provenance
-# of every package names refs/tags/v<version>. A tag that already names the
-# same commit is reused; one that names another commit refuses the train.
+# of every package names refs/tags/v<version>. The tag is created only once
+# a dry run of release.yml for this version has passed on the same commit
+# within the last seven days, so a train that cannot prepare leaves no tag
+# behind. This job starts that dry run when none exists and waits for it.
+# When the last dry run of the commit failed, only a person's dispatch
+# starts another: a dispatch from release-heal.yml stops and names it. The
+# tag names the commit that was dry-run, even if main has moved since. A
+# tag that already names the same commit is reused; one that names another
+# commit refuses the train.
 # A tag created by GITHUB_TOKEN starts no workflow, hence the dispatch.
 # SECURITY: no github.event text is interpolated into shell source; the
 # version input reaches the shell through env and is validated first.
@@ -25,7 +32,10 @@ jobs:
   tag:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # The dry run it may wait for prepares and runs the packed SDK on four
+    # platforms; its own jobs are bounded at 30 and 15 minutes, and macOS
+    # runners can queue.
+    timeout-minutes: 75
     environment: sdk-release
     permissions:
       actions: write
@@ -40,6 +50,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ github.event.inputs.version }}
+          ACTOR: ${{ github.actor }}
+          DRY_RUN_POLL_SECONDS: 30
+          DRY_RUN_POLLS: 120
         run: |
           set -euo pipefail
           if ! [[ "$VERSION" =~ ^0\.[0-9]+\.[0-9]+$ ]]; then
@@ -52,6 +65,59 @@ jobs:
             exit 1
           fi
           tag="v$VERSION"
+          # Runs of release.yml on main for this commit, started in the last
+          # seven days, whose run-name marks a dry run of this version
+          # (release.yml sets that run-name).
+          dry_runs() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=workflow_dispatch&branch=main&head_sha=$GITHUB_SHA&per_page=100" |
+              jq -c --arg title "Release $VERSION (dry run)" --arg sha "$GITHUB_SHA" \
+                '[.workflow_runs[]
+                  | select(.display_title == $title and .head_sha == $sha and .head_branch == "main")
+                  | select((.created_at | fromdateiso8601) > now - 7 * 86400)
+                  | {id, status, conclusion, url: .html_url}]'
+          }
+          passed() { jq -e 'any(.[]; .conclusion == "success")' <<<"$1" > /dev/null; }
+          await_green_dry_run() {
+            local runs settled failed head
+            runs="$(dry_runs)"
+            if passed "$runs"; then
+              echo "a dry run of $VERSION passed on $GITHUB_SHA"
+              return 0
+            fi
+            settled="$(jq -c '[.[] | select(.status == "completed") | .id]' <<<"$runs")"
+            if ! jq -e 'any(.[]; .status != "completed")' <<<"$runs" > /dev/null; then
+              failed="$(jq -r 'first(.[] | .url) // empty' <<<"$runs")"
+              if [ -n "$failed" ] && [ "$ACTOR" = 'github-actions[bot]' ]; then
+                echo "::error::the last dry run of $VERSION on $GITHUB_SHA did not pass: $failed; fix main, or dispatch release-tag.yml by hand to try again"
+                exit 1
+              fi
+              head="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+              if [ "$head" != "$GITHUB_SHA" ]; then
+                echo "::error::main moved to $head; dispatch release-tag.yml again for that commit"
+                exit 1
+              fi
+              gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main \
+                -f version="$VERSION" -f dry_run=true
+              echo "started a dry run of $VERSION on $GITHUB_SHA"
+            fi
+            for ((poll = 1; poll <= DRY_RUN_POLLS; poll++)); do
+              sleep "$DRY_RUN_POLL_SECONDS"
+              runs="$(dry_runs)" || continue
+              if passed "$runs"; then
+                echo "a dry run of $VERSION passed on $GITHUB_SHA"
+                return 0
+              fi
+              failed="$(jq -r --argjson settled "$settled" \
+                'first(.[] | select(.status == "completed" and (.id | IN($settled[]) | not)) | .url) // empty' \
+                <<<"$runs")"
+              if [ -n "$failed" ]; then
+                echo "::error::the dry run of $VERSION on $GITHUB_SHA did not pass, so $tag is not created: $failed"
+                exit 1
+              fi
+            done
+            echo "::error::no dry run of $VERSION passed on $GITHUB_SHA in time, so $tag is not created"
+            exit 1
+          }
           if tagged="$(gh api "repos/$GITHUB_REPOSITORY/commits/tags/$tag" --jq .sha 2>/dev/null)"; then
             if [ "$tagged" != "$GITHUB_SHA" ]; then
               echo "::error::$tag already names $tagged, not $GITHUB_SHA"
@@ -59,6 +125,7 @@ jobs:
             fi
             echo "$tag already names $GITHUB_SHA"
           else
+            await_green_dry_run
             gh api "repos/$GITHUB_REPOSITORY/git/refs" \
               -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" > /dev/null
             echo "created $tag at $GITHUB_SHA"

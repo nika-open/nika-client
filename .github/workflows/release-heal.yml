@@ -4,7 +4,8 @@ name: release-heal
 # (dispatched by hand for 0.100/0.101/0.102): when the engine's latest
 # release moves past npm's published version, this triggers release-tag.yml
 # only after the matching SDK train is already merged; it tags that train and
-# starts the Release workflow from the tag.
+# starts the Release workflow from the tag. A version that is partly on npm
+# stops this job red, naming it: that version cannot be published again.
 # SECURITY: no github.event data is interpolated into shell source; the tag
 # and checked-in package version are validated before dispatch.
 
@@ -38,6 +39,22 @@ jobs:
           if [ "$repo_v" != "$ver" ]; then
             echo "::warning::engine is $ver but the prepared SDK train is $repo_v; waiting for its version PR"
             exit 0
+          fi
+          # A version with any of its five packages on npm is spent: Release
+          # refuses to start it again, so it is never dispatched for it.
+          spent=()
+          for pkg in @nika-open/nika-darwin-arm64 @nika-open/nika-darwin-x64 \
+            @nika-open/nika-linux-arm64 @nika-open/nika-linux-x64 @nika-open/nika; do
+            code="$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${pkg/\//%2F}/$ver")"
+            case "$code" in
+              200) spent+=("$pkg") ;;
+              404) ;;
+              *) echo "::error::npm answered $code for $pkg@$ver"; exit 1 ;;
+            esac
+          done
+          if [ "${#spent[@]}" -gt 0 ]; then
+            echo "::error::$ver is partly on npm (${spent[*]}) and cannot be published again; the SDK ships with the next engine release (${ver%.*}.$(( ${ver##*.} + 1 )) or later)"
+            exit 1
           fi
           gh workflow run release-tag.yml --repo "$GITHUB_REPOSITORY" --ref main -f version="$ver"
           echo "dispatched the release tag for $ver (npm was $npm_v)"

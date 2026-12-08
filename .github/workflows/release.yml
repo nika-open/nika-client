@@ -8,6 +8,8 @@ name: Release
 # Register all five packages for nika-open/nika-client, release.yml,
 # environment npm-publish, with direct npm publish allowed. No npm write
 # token is supplied. Sigstore provenance remains bound to this workflow.
+# release-tag.yml finds the dry run of a train by this run-name.
+run-name: "Release ${{ inputs.version }}${{ inputs.dry_run && ' (dry run)' || '' }}"
 on:
   workflow_dispatch:
     inputs:

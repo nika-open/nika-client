@@ -15,7 +15,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `refs/tags/v<version>`. On `main`, `release.yml` only dry-runs, and it
   publishes only when the tag names the dispatched commit on `main`.
   `release-heal.yml` dispatches `release-tag.yml`, and `release-finalize.yml`
-  creates the GitHub Release on the existing tag instead of creating it.
+  creates the GitHub Release on the existing tag instead of creating the tag.
+- **The release tag waits for a passing dry run.** `release-tag.yml` creates
+  `v<version>` only once a dry run of `release.yml` for that version has
+  passed on the same commit in the last seven days. When none has, it starts
+  one on `main` and waits for it. A train that cannot prepare leaves no tag,
+  so the fixed `main` is tagged instead. A dispatch from `release-heal.yml`
+  does not retry a failed dry run of the same commit. `release.yml` names
+  each run after its version and marks a dry run, which is how the tag
+  workflow finds it.
+- **A version partly on npm stops the heal.** When any of the five packages
+  already has the engine's version on npm, `release-heal.yml` stops red and
+  names it instead of dispatching a release that would refuse it. The SDK
+  then ships with the next engine release. `docs/testing.md` says how to
+  resume a stopped train.
 
 ### Documentation
 
