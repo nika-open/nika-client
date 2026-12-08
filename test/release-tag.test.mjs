@@ -37,8 +37,10 @@ async function scratchDir(prefix) {
 const MAIN_SHA = 'a'.repeat(40);
 const OTHER_SHA = 'b'.repeat(40);
 
+const hoursAgo = (hours) => new Date(Date.now() - hours * 3600e3).toISOString().replace(/\.\d+Z$/, 'Z');
+
 /* A run of release.yml as the runs API lists it. */
-function run(id, { status = 'completed', conclusion = null, title = 'Release 0.127.0 (dry run)', sha = MAIN_SHA, branch = 'main' } = {}) {
+function run(id, { status = 'completed', conclusion = null, title = 'Release 0.127.0 (dry run)', sha = MAIN_SHA, branch = 'main', createdAt = hoursAgo(1) } = {}) {
   return {
     id,
     status,
@@ -46,12 +48,15 @@ function run(id, { status = 'completed', conclusion = null, title = 'Release 0.1
     display_title: title,
     head_sha: sha,
     head_branch: branch,
+    created_at: createdAt,
     html_url: `https://github.com/nika-open/nika-client/actions/runs/${id}`,
   };
 }
 
+const HEAL = 'github-actions[bot]';
+
 /* `listings` are the successive answers of the runs API, the last repeated. */
-async function tagTrain({ version, repoVersion = version, taggedSha, listings = [[]], mainSha = MAIN_SHA, polls = 3 }) {
+async function tagTrain({ version, repoVersion = version, taggedSha, listings = [[]], mainSha = MAIN_SHA, polls = 3, actor = 'a-maintainer' }) {
   const dir = await scratchDir('nika-release-tag-');
   const gh = [
     '#!/bin/sh',
@@ -63,6 +68,7 @@ async function tagTrain({ version, repoVersion = version, taggedSha, listings = 
     '  "api repos/nika-open/nika-client/actions/workflows/release.yml/runs?"*)',
     '    n=$(( $(cat "$LISTED") + 1 )); printf "%s\\n" "$n" > "$LISTED"',
     '    line=$(sed -n "${n}p" "$LISTINGS"); [ -n "$line" ] || line=$(tail -n 1 "$LISTINGS")',
+    '    [ "$line" != FAIL ] || exit 1',
     '    printf "%s\\n" "$line" ;;',
     '  "api repos/nika-open/nika-client/commits/main") printf "%s\\n" "$FAKE_MAIN_SHA" ;;',
     '  "api repos/nika-open/nika-client/git/refs") ;;',
@@ -76,7 +82,7 @@ async function tagTrain({ version, repoVersion = version, taggedSha, listings = 
   await writeFile(path.join(dir, 'package.json'), JSON.stringify({ version: repoVersion }));
   const listingsFile = path.join(dir, 'listings');
   await writeFile(listingsFile, listings
-    .map((runs) => JSON.stringify({ total_count: runs.length, workflow_runs: runs }))
+    .map((runs) => (runs === null ? 'FAIL' : JSON.stringify({ total_count: runs.length, workflow_runs: runs })))
     .join('\n') + '\n');
   const listed = path.join(dir, 'listed');
   await writeFile(listed, '0\n');
@@ -92,6 +98,7 @@ async function tagTrain({ version, repoVersion = version, taggedSha, listings = 
       GITHUB_SHA: MAIN_SHA,
       GITHUB_STEP_SUMMARY: summary,
       VERSION: version,
+      ACTOR: actor,
       DRY_RUN_POLL_SECONDS: '0',
       DRY_RUN_POLLS: String(polls),
       FAKE_TAGGED_SHA: taggedSha ?? '',
@@ -143,6 +150,67 @@ test('an earlier failed dry run is not the verdict: a new one is started and awa
   });
   expect(result.status, result.stderr + result.stdout).toBe(0);
   expect(result.calls).toEqual([lookup, listRuns, mainHead, dryRun, listRuns, listRuns, createTag, dispatch]);
+});
+
+test('a dispatch from the heal starts a first dry run like a person does', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    actor: HEAL,
+    listings: [[], [run(11, { conclusion: 'success' })]],
+  });
+  expect(result.status, result.stderr + result.stdout).toBe(0);
+  expect(result.calls).toEqual([lookup, listRuns, mainHead, dryRun, listRuns, createTag, dispatch]);
+});
+
+test('a dispatch from the heal does not retry a failed dry run of the same commit', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    actor: HEAL,
+    listings: [[run(13, { conclusion: 'failure' }), run(7, { conclusion: 'failure' })]],
+  });
+  expect(result.status).toBe(1);
+  expect(result.stdout).toContain(
+    `the last dry run of 0.127.0 on ${MAIN_SHA} did not pass: https://github.com/nika-open/nika-client/actions/runs/13; fix main, or dispatch release-tag.yml by hand to try again`,
+  );
+  expect(result.calls).toEqual([lookup, listRuns]);
+});
+
+test('a dry run older than seven days does not count, so a new one is started', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    actor: HEAL,
+    listings: [
+      [run(3, { conclusion: 'success', createdAt: hoursAgo(8 * 24) })],
+      [run(3, { conclusion: 'success', createdAt: hoursAgo(8 * 24) }), run(14, { conclusion: 'success' })],
+    ],
+  });
+  expect(result.status, result.stderr + result.stdout).toBe(0);
+  expect(result.calls).toEqual([lookup, listRuns, mainHead, dryRun, listRuns, createTag, dispatch]);
+});
+
+test('a dry run that is cancelled leaves no tag and starts no release', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    listings: [[run(11, { status: 'queued' })], [run(11, { conclusion: 'cancelled' })]],
+  });
+  expect(result.status).toBe(1);
+  expect(result.stdout).toContain('did not pass, so v0.127.0 is not created: https://github.com/nika-open/nika-client/actions/runs/11');
+  expect(result.calls).toEqual([lookup, listRuns, listRuns]);
+});
+
+test('a runs listing that fails while waiting is read again on the next poll', async () => {
+  const result = await tagTrain({
+    version: '0.127.0',
+    listings: [[run(11, { status: 'in_progress' })], null, [run(11, { conclusion: 'success' })]],
+  });
+  expect(result.status, result.stderr + result.stdout).toBe(0);
+  expect(result.calls).toEqual([lookup, listRuns, listRuns, listRuns, createTag, dispatch]);
+});
+
+test('a runs listing that fails before any wait leaves no tag', async () => {
+  const result = await tagTrain({ version: '0.127.0', listings: [null] });
+  expect(result.status).not.toBe(0);
+  expect(result.calls).toEqual([lookup, listRuns]);
 });
 
 test('a dry run already in progress is awaited, not started again', async () => {

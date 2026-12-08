@@ -165,8 +165,9 @@ release tag. `release-tag.yml`, dispatched on `main`, tags the merged train's
 commit `v<version>` (or reuses a tag that already names it, and refuses one
 that names another commit), then dispatches `release.yml` on that tag. It
 creates the tag only after a dry run of `release.yml` for that version has
-passed on the same commit; when none has, it starts one on `main` and waits
-for it, so a train that cannot prepare leaves no tag. On `main`,
+passed on the same commit in the last seven days; when none has, it starts
+one on `main` and waits for it, so a train that cannot prepare leaves no tag.
+The tag names the commit that was dry-run, even if `main` moved meanwhile. On `main`,
 `release.yml` only dry-runs; a publication requires `refs/tags/v<version>`
 naming the dispatched commit, on `main`, so the npm provenance of every package
 names the release tag. `release.yml` validates the
@@ -191,21 +192,31 @@ carries the same prepared commit and version.
 
 ### Resuming a stopped train
 
-- **The dry run fails.** No tag exists. Fix `main`; the next dispatch of
-  `release-tag.yml`, by hand or from the daily `release-heal.yml`, dry-runs
-  the new commit and tags it once that run passes.
-- **The publication fails after the tag, for a reason outside the code** (a
-  registry or runner error). Dispatch `release.yml` on the existing tag:
-  `gh workflow run release.yml --ref v<version> -f version=<version>`. A
-  package already published with the same bytes is accepted, so a partial
-  publication resumes where it stopped. Once `main` has moved,
-  `release-tag.yml` cannot do this: it refuses a tag that names another
-  commit.
-- **The tagged commit cannot publish without a code change.** While no
-  package of that version is on npm, delete the tag
-  (`gh api -X DELETE repos/nika-open/nika-client/git/refs/tags/v<version>`)
-  and dispatch `release-tag.yml` on the fixed `main`. Once one package of that
-  version is on npm, the tag stays and the change ships as the next version.
+First check npm. A version with any of its five packages on npm is spent:
+`release.yml` refuses to start it again, and `release-heal.yml` stops red with
+a line that names it. Every recovery below applies only while none of the
+five packages has that version on npm.
+
+- **The dry run fails.** No tag exists. If the cause is in the code, fix
+  `main`; the next dispatch of `release-tag.yml` dry-runs the new commit. If
+  the cause is outside the repository (the engine release, a runner), dispatch
+  `release-tag.yml` by hand. A dispatch from the daily `release-heal.yml` does
+  not start a second dry run of a commit whose last one failed; it stops and
+  names that run.
+- **The publication fails after the tag and before any package reaches
+  npm** (a registry or runner error). Dispatch `release.yml` on the existing
+  tag: `gh workflow run release.yml --ref v<version> -f version=<version>`.
+  Once `main` has moved, `release-tag.yml` cannot do this: it refuses a tag
+  that names another commit.
+- **The tagged commit cannot publish without a code change.** Wait until no
+  `release.yml` run for that tag is queued or running, delete the tag
+  (`gh api -X DELETE repos/nika-open/nika-client/git/refs/tags/v<version>`,
+  which needs `contents: write`), then dispatch `release-tag.yml` on the fixed
+  `main`.
+
+A spent version is not published again. The SDK ships with the next engine
+release: the version PR moves `package.json` to that engine version, and
+`release-heal.yml` tags and releases it as usual. The spent tag stays.
 
 ## One-door parity and process supervision
 

@@ -23,7 +23,11 @@ afterEach(async () => {
   await Promise.all(scratch.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
 });
 
-async function execute({ npmLatest, repoVersion, registryDown = false }) {
+const versionUrl = (pkg) => `https://registry.npmjs.org/${pkg.replace('/', '%2F')}/0.120.1`;
+
+/* `onNpm` names the packages whose 0.120.1 the registry serves; every other
+   version lookup answers `versionCode` (404 by default). */
+async function execute({ npmLatest, repoVersion, registryDown = false, onNpm = [], versionCode = 404 }) {
   const dir = await mkdtemp(path.join(tmpdir(), 'nika-release-heal-'));
   scratch.push(dir);
   const gh = [
@@ -36,7 +40,15 @@ async function execute({ npmLatest, repoVersion, registryDown = false }) {
   ].join('\n');
   const curl = registryDown
     ? '#!/bin/sh\nexit 22\n'
-    : `#!/bin/sh\nprintf '%s\\n' '{"dist-tags":{"latest":"${npmLatest}"}}'\n`;
+    : [
+      '#!/bin/sh',
+      'for url; do :; done',
+      'case "$*" in',
+      '  *http_code*)',
+      `    case " ${onNpm.map(versionUrl).join(' ')} " in *" $url "*) printf 200 ;; *) printf ${versionCode} ;; esac ;;`,
+      `  *) printf '%s\\n' '{"dist-tags":{"latest":"${npmLatest}"}}' ;;`,
+      'esac',
+    ].join('\n');
   const node = [
     '#!/bin/sh',
     'python3 -c \'import json;print(json.load(open("package.json"))["version"])\'',
@@ -81,6 +93,33 @@ test('npm behind with the matching SDK train merged dispatches the release tag w
   expect(result.calls).toEqual([
     'workflow run release-tag.yml --repo nika-open/nika-client --ref main -f version=0.120.1',
   ]);
+});
+
+test('a version partly on npm stops red, names it, and never dispatches', async () => {
+  const result = await execute({
+    npmLatest: '0.120.0',
+    repoVersion: '0.120.1',
+    onNpm: ['@nika-open/nika-darwin-arm64', '@nika-open/nika-linux-x64'],
+  });
+  expect(result.status).toBe(1);
+  expect(result.stdout).toContain(
+    '::error::0.120.1 is partly on npm (@nika-open/nika-darwin-arm64 @nika-open/nika-linux-x64) and cannot be published again; the SDK ships with the next engine release (0.120.2 or later)',
+  );
+  expect(result.calls).toEqual([]);
+});
+
+test('the root package alone on npm also marks the version spent', async () => {
+  const result = await execute({ npmLatest: '0.120.0', repoVersion: '0.120.1', onNpm: ['@nika-open/nika'] });
+  expect(result.status).toBe(1);
+  expect(result.stdout).toContain('0.120.1 is partly on npm (@nika-open/nika)');
+  expect(result.calls).toEqual([]);
+});
+
+test('a registry error on a version lookup fails red and never dispatches', async () => {
+  const result = await execute({ npmLatest: '0.120.0', repoVersion: '0.120.1', versionCode: 503 });
+  expect(result.status).toBe(1);
+  expect(result.stdout).toContain('::error::npm answered 503 for @nika-open/nika-darwin-arm64@0.120.1');
+  expect(result.calls).toEqual([]);
 });
 
 test('an unreadable registry fails the step red and never dispatches', async () => {
