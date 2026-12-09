@@ -194,7 +194,7 @@ function assertLockEntry(
 ): void {
   expect(entry).toMatchObject({
     version: rootVersion,
-    license: 'AGPL-3.0-or-later',
+    license: 'Apache-2.0',
     optional: true,
     os: [target.os],
     cpu: [target.cpu],
@@ -225,7 +225,7 @@ function assertNativeManifest(
     );
   }
   expect(manifest.name).toBe(target.name);
-  expect(manifest.license).toBe('AGPL-3.0-or-later');
+  expect(manifest.license).toBe('Apache-2.0');
   expect(manifest.os).toEqual([target.os]);
   expect(manifest.cpu).toEqual([target.cpu]);
   if ('libc' in target) {

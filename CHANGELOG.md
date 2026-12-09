@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The four native packages declare Apache-2.0.** They carry the engine, and
+  Nika is under Apache-2.0 from 0.127.0; earlier versions stay under
+  AGPL-3.0-or-later. The SDK itself was already Apache-2.0.
 - **A publication runs from its release tag.** `release-tag.yml` tags the
   merged train's `main` commit `v<version>`, then starts `release.yml` on
   that tag, so the npm provenance of all five packages names
