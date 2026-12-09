@@ -4,8 +4,8 @@
       "name": "sdk-quickstart",
       "sources": {
         "scripts/media/theme.tape": "cbd76c8daaae01d5de1700b876f11275093cc714573042f5014d8a75217db06e",
-        "scripts/media/sdk-quickstart.tape": "1da8e14ce21c99db44fe0a5f70504ac9bacd1c3e35d5cacb2eff54cc50a4faca",
-        "scripts/media/render.mjs": "8b052209659f51dbb97455265b9a7ee107dca0dbcd1d09afebce2ea59f696065",
+        "scripts/media/sdk-quickstart.tape": "3761c4c48ddf03546eb7f902082171d291d1fa14b2d3e1c46105572daac95508",
+        "scripts/media/render.mjs": "d462a4b0f4dd1905898583503db4b1ea8f3ad9fb6841c513c5186a4a1a5c83c9",
         "scripts/media/scenes/sdk-quickstart/package.json": "a2ce14262d6613f4d0c36b0d92d0a8fae9bb14197a7e063b91611b5b0b903ca3"
       },
       "readmeFiles": {
@@ -27,7 +27,7 @@
           "receipt verified"
         ]
       },
-      "renderSeconds": 73.8,
+      "renderSeconds": 85.9,
       "leftoverServersStopped": [],
       "terminal": {
         "rows": 23,
@@ -39,27 +39,27 @@
       ],
       "outputs": {
         "media/gifs/sdk-quickstart.gif": {
-          "bytes": 351289,
-          "sha256": "778c52bc78dd8fdf5a91d9f37a215f08dcda69ee9e5285f2cbdfcf1b3e16049a",
+          "bytes": 350331,
+          "sha256": "b0cadd73af4112421bf61cd8ef1486acb826d9b3bd680ece4ca95a85d459e79d",
           "codec": "gif",
           "pixFmt": "bgra",
           "width": 1600,
           "height": 900,
-          "frames": 246,
-          "frameRate": "25/3",
-          "durationSeconds": 31.44,
+          "frames": 243,
+          "frameRate": "100/13",
+          "durationSeconds": 31.68,
           "audioStreams": 0
         },
         "media/videos/sdk-quickstart.mp4": {
-          "bytes": 269289,
-          "sha256": "54d9f0ade3552bf336477c522e4fe5384bcf83d7a8c3d96b56c6339ed74d3a9f",
+          "bytes": 265711,
+          "sha256": "f7f56d0141841e29f6126522638abaabee504f9e0096a299524e31188a50ea3c",
           "codec": "h264",
           "pixFmt": "yuv420p",
           "width": 1600,
           "height": 900,
-          "frames": 786,
+          "frames": 792,
           "frameRate": "25/1",
-          "durationSeconds": 31.44,
+          "durationSeconds": 31.68,
           "audioStreams": 0,
           "faststart": true
         },
@@ -72,17 +72,17 @@
         },
         "media/transcripts/sdk-quickstart.txt": {
           "bytes": 1614,
-          "sha256": "786bc2a85640cd1b68ecc43da2f380ccffc525844a499714dc8c7bd0977670cc"
+          "sha256": "63bad4e00561b76336b6540703a03356e91cba7714e19f8d33c2f918e90341fa"
         }
       },
-      "renderedAt": "2026-12-07T10:13:22.688Z"
+      "renderedAt": "2026-12-09T19:04:19.654Z"
     },
     "sdk-events": {
       "name": "sdk-events",
       "sources": {
         "scripts/media/theme.tape": "cbd76c8daaae01d5de1700b876f11275093cc714573042f5014d8a75217db06e",
         "scripts/media/sdk-events.tape": "c13910c5d7cde58719ddf97c0a4c5af361170ad6de52e72db6bc10149fe26567",
-        "scripts/media/render.mjs": "8b052209659f51dbb97455265b9a7ee107dca0dbcd1d09afebce2ea59f696065",
+        "scripts/media/render.mjs": "d462a4b0f4dd1905898583503db4b1ea8f3ad9fb6841c513c5186a4a1a5c83c9",
         "scripts/media/scenes/sdk-events/brief.nika": "7fab820a81c35dae00d9aa2fcc3dbc22c415bacd380c6f513c0ef1116c2fb231",
         "scripts/media/scenes/sdk-events/watch.mts": "823a6d6604d0e0209dbb86533de43b7df550a1a1598a8fbef9258edff0c657c2",
         "scripts/media/scenes/sdk-quickstart/package.json": "a2ce14262d6613f4d0c36b0d92d0a8fae9bb14197a7e063b91611b5b0b903ca3"
@@ -109,7 +109,7 @@
         ],
         "reviewStartedAt": 2
       },
-      "renderSeconds": 41.8,
+      "renderSeconds": 39.1,
       "leftoverServersStopped": [],
       "terminal": {
         "rows": 23,
@@ -121,27 +121,27 @@
       ],
       "outputs": {
         "media/gifs/sdk-events.gif": {
-          "bytes": 305466,
-          "sha256": "b802f6cc5cd0793b84cfbf8e86988b0b1880ccc43b8464b8200f919c60980d53",
+          "bytes": 305567,
+          "sha256": "f751a254083a4ad41874f38fe5644d5a66d07cb41965f1fc92462abe09543eed",
           "codec": "gif",
           "pixFmt": "bgra",
           "width": 1600,
           "height": 900,
-          "frames": 86,
+          "frames": 85,
           "frameRate": "100/19",
-          "durationSeconds": 16.4,
+          "durationSeconds": 16.36,
           "audioStreams": 0
         },
         "media/videos/sdk-events.mp4": {
-          "bytes": 218612,
-          "sha256": "29b52addf325f76e0df54a34dd47004ea923d32b1cb4efb1ae5a9bec906e4d25",
+          "bytes": 217823,
+          "sha256": "5de48c2e7ce62c7fea1cdf9c0fa695613d9e606ed40bfac1a706372d2fc438d6",
           "codec": "h264",
           "pixFmt": "yuv420p",
           "width": 1600,
           "height": 900,
-          "frames": 410,
+          "frames": 409,
           "frameRate": "25/1",
-          "durationSeconds": 16.4,
+          "durationSeconds": 16.36,
           "audioStreams": 0,
           "faststart": true
         },
@@ -157,14 +157,14 @@
           "sha256": "61e87af96ba1f3ee4455a2dd357baece54d8d4e6585c3e2e13a6241a6eb8a275"
         }
       },
-      "renderedAt": "2026-12-07T10:14:19.326Z"
+      "renderedAt": "2026-12-09T19:05:18.144Z"
     },
     "sdk-admitted-executed-sealed": {
       "name": "sdk-admitted-executed-sealed",
       "sources": {
         "scripts/media/theme.tape": "cbd76c8daaae01d5de1700b876f11275093cc714573042f5014d8a75217db06e",
         "scripts/media/sdk-admitted-executed-sealed.tape": "12d56994a854c68718c90302e6de1292e2ebc853d12e353cc37b508c40b664a4",
-        "scripts/media/render.mjs": "8b052209659f51dbb97455265b9a7ee107dca0dbcd1d09afebce2ea59f696065",
+        "scripts/media/render.mjs": "d462a4b0f4dd1905898583503db4b1ea8f3ad9fb6841c513c5186a4a1a5c83c9",
         "scripts/media/scenes/sdk-admitted-executed-sealed/fixed/list-files.nika": "88219c073cd2ff99a582a17c0be5a93a9605c7e7d998fee9a71323d2532d8d5d",
         "scripts/media/scenes/sdk-admitted-executed-sealed/gate.mts": "5105d93296946fe0f5f30c980ffcf3193dcb2944867e43f747b38ed16432b1cf",
         "scripts/media/scenes/sdk-admitted-executed-sealed/list-files.nika": "04424095f94e26fc6a1af98ebc52f5be75b9fff82c29a6777406ed7d5b89bf7e",
@@ -189,20 +189,20 @@
         ],
         "unsealed": [
           "run      succeeded · mock(echo) · Say hello from the Nika SDK.",
-          "receipt  sealed false · 5 events · head 6048e8137f1b…",
+          "receipt  sealed false · 5 events · head 56d4ce804b8c…",
           "verify   not verified · invalid · receipt_mismatch"
         ],
         "sealed": [
           "run      succeeded · mock(echo) · Say hello from the Nika SDK.",
-          "receipt  sealed true · 6 events · head 7a7bff7b2910…",
+          "receipt  sealed true · 6 events · head 14c646b79f03…",
           "verify   verified"
         ],
         "broken": [
           "verify   not verified · invalid",
-          "engine   BROKEN at line 5 — recorded chain 9f348cac74d358d1 · computed a025d5c297ceba5b"
+          "engine   BROKEN at line 5 — recorded chain 8e1e7c5e9d92cddc · computed a81c6aed14c94682"
         ]
       },
-      "renderSeconds": 88.9,
+      "renderSeconds": 86.4,
       "leftoverServersStopped": [],
       "terminal": {
         "rows": 23,
@@ -215,27 +215,27 @@
       ],
       "outputs": {
         "media/gifs/sdk-admitted-executed-sealed.gif": {
-          "bytes": 413625,
-          "sha256": "e194c8dbb4256f4a12e85d8b6b7cf043181b2322fd690796446414494df4c7cf",
+          "bytes": 411882,
+          "sha256": "40ad05d8d477a71fd42ea945aedb1e2fce391d13dfaea53af9fe98ec92fbffc7",
           "codec": "gif",
           "pixFmt": "bgra",
           "width": 1600,
           "height": 900,
-          "frames": 368,
+          "frames": 360,
           "frameRate": "10/1",
-          "durationSeconds": 38.96,
+          "durationSeconds": 37.52,
           "audioStreams": 0
         },
         "media/videos/sdk-admitted-executed-sealed.mp4": {
-          "bytes": 350692,
-          "sha256": "f662e368889e1da212a31fa47c82917c03e0e4f82bdbdb20e57a396c26e82ecb",
+          "bytes": 353853,
+          "sha256": "426416cfcaeaa76d9c2563087397faed0ab4b3abd7546c784feed4c35bdf6994",
           "codec": "h264",
           "pixFmt": "yuv420p",
           "width": 1600,
           "height": 900,
-          "frames": 974,
+          "frames": 938,
           "frameRate": "25/1",
-          "durationSeconds": 38.96,
+          "durationSeconds": 37.52,
           "audioStreams": 0,
           "faststart": true
         },
@@ -247,25 +247,25 @@
           "quantized": true
         },
         "media/stills/sdk-admitted-executed-sealed.png": {
-          "bytes": 75980,
-          "sha256": "f54899149d5a1c1f2d1e1c9ecb931cd653f0000b463b1897faa32344266575b7",
+          "bytes": 76286,
+          "sha256": "03c1f1da9e1602382d8f0f030adbb7c93fdd27da81aa9f9b3dac06643344acbd",
           "width": 1600,
           "height": 900,
           "quantized": true
         },
         "media/transcripts/sdk-admitted-executed-sealed.txt": {
           "bytes": 1835,
-          "sha256": "f02c29f8f5de95466ba216d01d87e3e79205319b385ed0faea6795280edf8010"
+          "sha256": "20195dc438f58960b1ae4b18fe17556cd3c6345d3c5d024126e3c0cf8c35c4c9"
         }
       },
-      "renderedAt": "2026-12-07T10:16:01.277Z"
+      "renderedAt": "2026-12-09T19:07:02.203Z"
     },
     "sdk-compile": {
       "name": "sdk-compile",
       "sources": {
         "scripts/media/theme.tape": "cbd76c8daaae01d5de1700b876f11275093cc714573042f5014d8a75217db06e",
         "scripts/media/sdk-compile.tape": "5eae2ab6710bf2381c7e270d9a1fb013e12203d9d0c5318238ab33e65c0e9bcb",
-        "scripts/media/render.mjs": "8b052209659f51dbb97455265b9a7ee107dca0dbcd1d09afebce2ea59f696065",
+        "scripts/media/render.mjs": "d462a4b0f4dd1905898583503db4b1ea8f3ad9fb6841c513c5186a4a1a5c83c9",
         "scripts/media/scenes/sdk-compile/author.mts": "17eea13d42514f3b1ec3d423df0847c8cc9c31a334e413b282bc51d71f76af97",
         "scripts/media/scenes/sdk-compile/inbox/retro.md": "eee62a420f4b6ae3344f605b54850cde65983243dd6d46adc5844d516c2fa743",
         "scripts/media/scenes/sdk-compile/inbox/standup.md": "aa16598a402828161aa9f4d3e88e5a7985ae32da8a293d6375eb36e35a3dcbb5",
@@ -311,7 +311,7 @@
           "tasks:"
         ]
       },
-      "renderSeconds": 43.2,
+      "renderSeconds": 59.8,
       "leftoverServersStopped": [],
       "terminal": {
         "rows": 23,
@@ -323,27 +323,27 @@
       ],
       "outputs": {
         "media/gifs/sdk-compile.gif": {
-          "bytes": 259950,
-          "sha256": "551daa5a0fecab89a0a9932ce98d063003535ff3c9b44af388452394fd90e1fc",
+          "bytes": 259086,
+          "sha256": "5f2a0017e7246b1b9197f6ec3c1f0b50954706120c00b7688792ff91e01ab7a9",
           "codec": "gif",
           "pixFmt": "bgra",
           "width": 1600,
           "height": 900,
-          "frames": 171,
+          "frames": 169,
           "frameRate": "100/11",
-          "durationSeconds": 19.4,
+          "durationSeconds": 19.16,
           "audioStreams": 0
         },
         "media/videos/sdk-compile.mp4": {
-          "bytes": 205467,
-          "sha256": "b983ab1bacdb10bbd098a281789d03c4f433dc2f55a9de628e5adc6f3d6f97ae",
+          "bytes": 203974,
+          "sha256": "ac2ce8e365a4a0717cc7d6b43ca0482a1d7762927fe783a2bcb77014cf417f3e",
           "codec": "h264",
           "pixFmt": "yuv420p",
           "width": 1600,
           "height": 900,
-          "frames": 485,
+          "frames": 479,
           "frameRate": "25/1",
-          "durationSeconds": 19.4,
+          "durationSeconds": 19.16,
           "audioStreams": 0,
           "faststart": true
         },
@@ -359,14 +359,14 @@
           "sha256": "1b57cf34d16b9478146acac8d3cf5f91b8788bd4ff14197f240d6f78ff97c971"
         }
       },
-      "renderedAt": "2026-12-07T10:16:56.128Z"
+      "renderedAt": "2026-12-09T19:08:20.423Z"
     },
     "sdk-remote": {
       "name": "sdk-remote",
       "sources": {
         "scripts/media/theme.tape": "cbd76c8daaae01d5de1700b876f11275093cc714573042f5014d8a75217db06e",
         "scripts/media/sdk-remote.tape": "d513fdacda80e485db492ddf477e7bf4ac413b508f159532d519ef09737ee535",
-        "scripts/media/render.mjs": "8b052209659f51dbb97455265b9a7ee107dca0dbcd1d09afebce2ea59f696065",
+        "scripts/media/render.mjs": "d462a4b0f4dd1905898583503db4b1ea8f3ad9fb6841c513c5186a4a1a5c83c9",
         "scripts/media/scenes/sdk-remote/remote.mts": "aa1136d1d547d785628a4fb86dbfde74a124f3766ff41188ec7c6b111e112ed5",
         "scripts/media/scenes/sdk-quickstart/package.json": "a2ce14262d6613f4d0c36b0d92d0a8fae9bb14197a7e063b91611b5b0b903ca3"
       },
@@ -374,9 +374,9 @@
         "hello.nika": "00489ec5d64d0152863d9ed622022c77bf20e81a2c5f302492f0ee0bef63453b"
       },
       "preflight": {
-        "healthAfterMs": 232,
+        "healthAfterMs": 729,
         "health": {
-          "engineVersion": "0.126.1",
+          "engineVersion": "0.127.0",
           "machineProtocolVersion": 2,
           "supportedCapabilities": [
             "check",
@@ -408,7 +408,7 @@
           "bad token 401 unauthorized"
         ]
       },
-      "renderSeconds": 63.9,
+      "renderSeconds": 72.4,
       "leftoverServersStopped": [],
       "terminal": {
         "rows": 23,
@@ -420,78 +420,78 @@
       ],
       "outputs": {
         "media/gifs/sdk-remote.gif": {
-          "bytes": 354225,
-          "sha256": "cfcccb0f95bc606eaedab3e3312b6648dce53acbce91f609d1e4823ab3c0a314",
+          "bytes": 362863,
+          "sha256": "bb3475058b376e743a484810d907156bb3e813bfeb86ae6e1caf8b0600eb2635",
           "codec": "gif",
           "pixFmt": "bgra",
           "width": 1600,
           "height": 900,
-          "frames": 385,
+          "frames": 418,
           "frameRate": "100/7",
-          "durationSeconds": 28.56,
+          "durationSeconds": 30.4,
           "audioStreams": 0
         },
         "media/videos/sdk-remote.mp4": {
-          "bytes": 325307,
-          "sha256": "4e7ad34ea719795df2555937f167fae9000ecdc51fdfc16489e02ba83d17af2d",
+          "bytes": 356077,
+          "sha256": "0514137806a45b6577902296c1eca1774d4b27ce8ae2c28f3561825744c76a4e",
           "codec": "h264",
           "pixFmt": "yuv420p",
           "width": 1600,
           "height": 900,
-          "frames": 714,
+          "frames": 760,
           "frameRate": "25/1",
-          "durationSeconds": 28.56,
+          "durationSeconds": 30.4,
           "audioStreams": 0,
           "faststart": true
         },
         "media/stills/sdk-remote.png": {
-          "bytes": 32368,
-          "sha256": "5096929d8fec9f671c6a62d81b28f2c9aa651c2042a09f79a6b06654e8d6ba66",
+          "bytes": 32581,
+          "sha256": "d6380d4e72cb7ebe6202ec0b8b08409ba1d6ea62999fc58cf532592f3eb9b8d9",
           "width": 1600,
           "height": 900,
           "quantized": true
         },
         "media/transcripts/sdk-remote.txt": {
-          "bytes": 1227,
-          "sha256": "3bc788714233fe7bf8f92a02779928e1a4510d1792dfed1b214849517d5b118b"
+          "bytes": 1228,
+          "sha256": "09f2b269e13c99da70e6fcf8372df2ce30c52573276d0975b53a660abc15e472"
         }
       },
-      "renderedAt": "2026-12-07T10:18:10.971Z"
+      "renderedAt": "2026-12-09T19:09:56.383Z"
     }
   },
   "package": {
     "name": "@nika-open/nika",
-    "version": "0.126.1",
+    "version": "0.127.0",
     "registry": "https://registry.npmjs.org/",
-    "resolved": "https://registry.npmjs.org/@nika-open/nika/-/nika-0.126.1.tgz",
-    "integrity": "sha512-2FVGIrZwNx7HUgeiM6ksX8AtmXCMYRijOBlZSWyU9LiiwkbsqZIax08wbQ7LZiJYvYlaYqqYL0o0kSzPz4cGLw==",
+    "resolved": "https://registry.npmjs.org/@nika-open/nika/-/nika-0.127.0.tgz",
+    "integrity": "sha512-Miyn3Mo/+8tEqsgZ4AeiOQtIYDP0PRl/c8iRFVmysOx9Gs6oZWp3izFevnkrtPg8gyWL/ZcFngbO/YKzANV36A==",
     "readme": {
-      "file": "@nika-open/nika@0.126.1/README.md",
-      "sha256": "19620562ffe5f9d620907582624212ea985c3b7827ccee070ba086d704d2b72e",
+      "file": "@nika-open/nika@0.127.0/README.md",
+      "sha256": "3a6ec493959f7883326f6d968c5c1c54ce88e75f151dbf0b3dbb8757b57c3027",
       "sameQuickStartPrograms": true
     },
     "payload": {
       "name": "@nika-open/nika-darwin-arm64",
-      "version": "0.126.1",
-      "integrity": "sha512-Hfpm/iWCGbqDKBHnIO7WeZ7SaeXZnV82J7U/2YHRjT2zKeYnnHRNtdYswQ6rHLpEl9wZSx0CSRUiVGmLzLdlwA==",
-      "executableSha256": "6f9ff7e4db16334cfee67b9adf2b4a49f543f0172eec38d98751457563e2c102",
+      "version": "0.127.0",
+      "integrity": "sha512-sAdGGcs5N8oy9E8EtY0SAqX5urLAzlttGLRLnegYMjuLu0+wDx7Wdnw8ULIXrAA00/1JDWP2EOhsgGZmtTsPZQ==",
+      "executableSha256": "68af8bf4e0f879f9a035b859da785476f78b4db7b7056ada7da94d3b0eb63d6b",
       "matchesIntegrityJson": true,
       "releaseAsset": {
-        "file": "nika-macos-arm64-0.126.1.tar.gz",
-        "sha256": "e5f4d4291dd03369e980e183b22a328ba9d5337c37430bff851274a448e1b477"
+        "file": "nika-macos-arm64-0.127.0.tar.gz",
+        "sha256": "54379af0f2835308d94f84d766d0f18edc8b4d0e0f01c86966496718dcf2faa1"
       },
       "source": {
         "repository": "https://github.com/nika-open/nika",
-        "tag": "v0.126.1",
-        "commit": "26662fda81cfe721b8813b1a9ff0e885640ad2db",
-        "releaseAsset": "nika-macos-arm64-0.126.1.tar.gz",
-        "sourceArchive": "https://github.com/nika-open/nika/archive/refs/tags/v0.126.1.tar.gz"
+        "tag": "v0.127.0",
+        "commit": "39f48250ef65fb105356d9b154570bd1f30886ca",
+        "releaseAsset": "nika-macos-arm64-0.127.0.tar.gz",
+        "sourceArchive": "https://github.com/nika-open/nika/archive/refs/tags/v0.127.0.tar.gz"
       }
     },
     "engine": {
-      "engineVersion": "0.126.1",
-      "buildSha": "26662fda8",
-      "specSha": "93188b7ef3f777707775815dece4f5efb5d1e265",
+      "engineVersion": "0.127.0",
+      "buildSha": "39f48250e",
+      "specSha": "cf296b9e0156d7f02a102a9139b317fd56ecf293",
       "machineProtocolVersion": 2,
       "supportedCapabilities": [
         "check",
@@ -561,7 +561,7 @@
     },
     "model": "mock/echo (offline rehearsal, no key, no network)"
   },
-  "generatedAt": "2026-12-07T10:18:11.179Z",
+  "generatedAt": "2026-12-09T19:09:56.620Z",
   "motion": {
     "sdk-doors": {
       "kind": "illustration",
@@ -571,8 +571,8 @@
       "pipeline": {
         "repository": "https://github.com/nika-open/nika",
         "path": "scripts/media/motion/intent-to-proof",
-        "tag": "v0.126.1",
-        "commit": "26662fda81cfe721b8813b1a9ff0e885640ad2db",
+        "tag": "v0.127.0",
+        "commit": "39f48250ef65fb105356d9b154570bd1f30886ca",
         "clip": {
           "file": "scripts/media/motion/intent-to-proof/clips/sdk-doors.mjs",
           "sha256": "bd69c0927a4cb2c276fd99d9d216995dc93b71363ff8edbdf6c32abb44caf7d3"
@@ -585,21 +585,22 @@
             "change": "one line added to the environment the capture builds for its children, NIKA_HARNESS_HOSTS: 'off': no engine process looks for or starts an agent host program"
           }
         },
-        "note": "the pipeline ran from a copy of the v0.126.1 tree taken with git archive; its clip, capture script and drivers are byte for byte those of nika-open/nika#1936 (merged as 4962e0cf5), and the capture ran with the one environment line above added to its copy. The engine repository at v0.126.1 holds the 0.125.2 capture and exports, so this capture and these exports are recorded here by hash",
+        "note": "the pipeline ran from a copy of the v0.127.0 tree taken with git archive; its clip, capture script and drivers are byte for byte those of nika-open/nika#1936 (merged as 4962e0cf5), and the capture ran with the one environment line above added to its copy. The engine repository at v0.127.0 holds the 0.125.2 capture and exports, so this capture and these exports are recorded here by hash",
         "checks": "the clip refuses to render when a captured fact changes; strict readability audit passed (29 must-read lines, none below the reading floor)",
         "rendered": {
-          "date": "2026-12-07",
+          "date": "2026-12-09",
           "node": "v22.22.2",
           "canvas": "@napi-rs/canvas 1.2.1, from the pipeline lockfile",
           "fonts": "static cuts built by tools/build-fonts.py with fontTools 4.62.1",
-          "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers"
+          "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+          "workers": "npm run clip -- sdk-doors --workers 2: two frame workers; each frame is a function of its time alone, so the count changes no frame"
         }
       },
       "capture": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "package": {
           "name": "@nika-open/nika",
-          "version": "0.126.1",
+          "version": "0.127.0",
           "registry": "https://registry.npmjs.org/",
           "added": [
             "nika",
@@ -607,20 +608,20 @@
           ]
         },
         "engine": {
-          "versionLine": "nika 0.126.1 (26662fda8)",
+          "versionLine": "nika 0.127.0 (39f48250e)",
           "machineProtocolVersion": 2,
-          "specSha": "93188b7ef3f777707775815dece4f5efb5d1e265",
-          "payload": "@nika-open/nika-darwin-arm64@0.126.1",
-          "payloadSha256": "6f9ff7e4db16334cfee67b9adf2b4a49f543f0172eec38d98751457563e2c102",
+          "specSha": "cf296b9e0156d7f02a102a9139b317fd56ecf293",
+          "payload": "@nika-open/nika-darwin-arm64@0.127.0",
+          "payloadSha256": "68af8bf4e0f879f9a035b859da785476f78b4db7b7056ada7da94d3b0eb63d6b",
           "payloadMatchesIntegrityJson": true,
           "release": {
-            "tag": "v0.126.1",
-            "commit": "26662fda81cfe721b8813b1a9ff0e885640ad2db"
+            "tag": "v0.127.0",
+            "commit": "39f48250ef65fb105356d9b154570bd1f30886ca"
           }
         },
-        "serve": "nika serve 0.126.1 (26662fda8) on a free loopback port, with a 0600 token file that was never printed and the scratch home's signing key",
+        "serve": "nika serve 0.127.0 (39f48250e) on a free loopback port, with a 0600 token file that was never printed and the scratch home's signing key",
         "serverDoor": {
-          "driver": "https://github.com/nika-open/nika/blob/26662fda81cfe721b8813b1a9ff0e885640ad2db/scripts/media/capture/sdk-doors/remote.mts",
+          "driver": "https://github.com/nika-open/nika/blob/39f48250ef65fb105356d9b154570bd1f30886ca/scripts/media/capture/sdk-doors/remote.mts",
           "lines": [
             "const nika = new Nika({ url, token, allowInsecureHttp: true });",
             "const run = await nika.run<{ greeting: string }>('hello.nika', { idempotencyKey });"
@@ -639,18 +640,18 @@
           "sameAsThisReadme": true
         },
         "raw": {
-          "media/raw/sdk-doors-versions.json": "2bc2df065be3591441cc466b8b326b9fbc24287e45b7f960249ae0d2446970f1",
-          "media/raw/sdk-doors-local.json": "b3b007964d6b7c7b71451094438023249c33f46d66e455bad2cdb8cbe763fefd",
-          "media/raw/sdk-doors-remote.json": "d4512a5ab553f5a5ed1c6b70f92ed6626e89093029e0236dee097baa7a1bd2c8",
-          "media/raw/sdk-doors-check.txt": "58e747917487ce5c59f1ea1b17ee05bbda9906bb691570a6eb0c8a7302b709be",
+          "media/raw/sdk-doors-versions.json": "0fa89fed8325b138d777dec27a071c474b04c00a5d27f2c32b588a4ac36e22d7",
+          "media/raw/sdk-doors-local.json": "bbb6fa73954dfa28b01d52fa7746dd7593bd652a422c9e7f70fdbd84017956f6",
+          "media/raw/sdk-doors-remote.json": "23ce19b9b1837f7f686af4b92d58dcf3056ed732c1e37aeb603053b8e711e94f",
+          "media/raw/sdk-doors-check.txt": "fa036e1b7ed341d286b6c6b281494b8b36754122ae4e9e484d519a14c11e6df5",
           "media/raw/sdk-doors-check-red.txt": "c1ef0b711f4ecf7d9f22090016057be429a40c4c344642835daa4d986cd2a16c",
           "media/raw/sdk-doors-list-files.nika": "04424095f94e26fc6a1af98ebc52f5be75b9fff82c29a6777406ed7d5b89bf7e"
         }
       },
       "outputs": {
         "media/gifs/sdk-doors.gif": {
-          "bytes": 2855885,
-          "sha256": "af6e7858c1c8879c82b2663e25f4936659bfbd0c9b4ba70dbd14c925066fb338",
+          "bytes": 2854510,
+          "sha256": "a6bdf7a8b166b2b29d608305aa14b0deab116cc2d594874c9deadf2102136214",
           "pipelineOutput": "media/gifs/sdk-doors.optimized.gif",
           "codec": "gif",
           "pixFmt": "bgra",
@@ -662,8 +663,8 @@
           "audioStreams": 0
         },
         "media/videos/sdk-doors.mp4": {
-          "bytes": 2222093,
-          "sha256": "1c2bccb5896fb9c186920eaac07e0234c26a3e25c843a3307bb39440ac2f9937",
+          "bytes": 2225540,
+          "sha256": "3ae81f2bde941182783f3a311bf136420197d00d700c3eea72d18d12ce2b3647",
           "pipelineOutput": "media/videos/sdk-doors.mp4",
           "codec": "h264",
           "pixFmt": "yuv420p",
@@ -676,8 +677,8 @@
           "faststart": true
         },
         "media/stills/sdk-doors.png": {
-          "bytes": 896629,
-          "sha256": "477a65ad05608214fe09459e562df636894a47638af82191eceda67e5787078e",
+          "bytes": 896312,
+          "sha256": "36ed42da18df9569046e7515dba0706b8dbf16e7ed0c6be071e4e95b8f6272ba",
           "pipelineOutput": "media/posters/sdk-doors.png",
           "width": 1600,
           "height": 900,

@@ -60,9 +60,9 @@ const ROOT = dirname(dirname(HERE));
 const MEDIA = join(ROOT, 'media');
 const PROJECTS = process.env.SDK_MEDIA_PROJECTS ?? join(tmpdir(), 'nika-sdk-media');
 const PACKAGE = '@nika-open/nika';
-const VERSION = process.env.SDK_MEDIA_VERSION ?? '0.126.1';
+const VERSION = process.env.SDK_MEDIA_VERSION ?? '0.127.0';
 // The captions name this exact build: a package that bundles another one is refused.
-const ENGINE_BUILD = process.env.SDK_MEDIA_BUILD ?? '26662fda8';
+const ENGINE_BUILD = process.env.SDK_MEDIA_BUILD ?? '39f48250e';
 const ENGINE_VERSION_LINE = `nika ${VERSION} (${ENGINE_BUILD})`;
 const HOST_PAYLOAD = `nika-${platform()}-${arch()}`;
 const TAPES = ['sdk-quickstart', 'sdk-events', 'sdk-admitted-executed-sealed', 'sdk-compile', 'sdk-remote'];
