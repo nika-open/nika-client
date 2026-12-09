@@ -10,9 +10,9 @@ None of this ships in the npm package.
 
 Five terminal recordings, rendered by [`scripts/media/render.mjs`](../scripts/media/render.mjs)
 from [VHS](https://github.com/charmbracelet/vhs) tapes that type real commands.
-Each one installs `@nika-open/nika@0.126.1` from the npm registry into a
+Each one installs `@nika-open/nika@0.127.0` from the npm registry into a
 fresh project; the engine is the one that package bundles,
-`nika 0.126.1 (26662fda8)`. Every model call is `mock/echo`, the engine's
+`nika 0.127.0 (39f48250e)`. Every model call is `mock/echo`, the engine's
 offline rehearsal model: no model key and no model call over the network.
 
 | Recording | What it shows | Tape and programs | Shown in |
@@ -38,10 +38,10 @@ text of every screen, in order.
   in its own copy (a preflight), and the render stops if what it is about no
   longer holds: for example, if `npm install` does not add exactly two
   packages, `node demo.mts` does not print the README's two lines, `run()`
-  starts a refused file, or `nika serve` does not answer as 0.126.1 with
+  starts a refused file, or `nika serve` does not answer as 0.127.0 with
   machine protocol 2. The quick start and server tapes must type the
   README's own commands; the quick start pins the version on camera
-  (`@0.126.1`) where the README installs the latest.
+  (`@0.127.0`) where the README installs the latest.
 - **Nothing of the machine.** A scratch `HOME` with no key and no
   configuration, `NIKA_KEYCHAIN=off`, `NIKA_HARNESS_HOSTS=off` (no agent
   host program is looked for or started), an environment with no
