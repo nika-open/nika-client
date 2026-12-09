@@ -7,8 +7,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.127.0] - 2026-12-09
+
 ### Changed
 
+- **Release train 0.127.0, in lockstep with engine `v0.127.0`.** The machine
+  protocol stays 2. `package.json` is 0.127.0 and `sync:native-versions` moved
+  the four native payload manifests, the `optionalDependencies` and the
+  lockfile with it. `ENGINE_QUAL_PIN` and `ENGINE_CANDIDATE` name the commit
+  engine tag `v0.127.0` names (`nika 0.127.0 (39f48250e)`). The package's API
+  is the one of 0.126.1 but for the `traceVerify()` fix below, which adds one
+  optional field to its result.
+- The pinned `openapi.json` and `src/generated/openapi.d.ts` are the served
+  document of the released engine 0.127.0. It differs from 0.126.1's in
+  `info.version` only, a live `nika serve` 0.127.0 serves that same document,
+  and the types generated from it are unchanged. Its `/health` and
+  `--sdk-identity` answers differ from 0.126.1's only by the engine version,
+  the build sha and the embedded spec commit (`cf296b9`): machine protocol 2,
+  the same format versions and the same capabilities. The seven routes
+  0.125.0 added stay pinned and not wrapped (`check:coverage` lists them).
+- The five committed gauntlet ledgers were recorded again against the
+  verified public binary, with `NIKA_HARNESS_HOSTS=off`: the 100-workflow
+  corpus, the hostile suite (14/14, 72 real engine runs), the five mini-SaaS
+  projects, the six depth projects and the two-process recovery. Every
+  behavioral verdict is the one 0.126.1 recorded, and the 100 corpus output
+  hashes and the six consumer app digests are unchanged: only the engine and
+  package identities, the pack digest, one fresh trace and job identifier
+  and timings moved. A full replay into a scratch directory, one-door and
+  compile parity included, then matched every committed ledger
+  (`check:release-replay`).
+- Engine 0.127.0 lets a workflow call remote MCP servers, keeps a project
+  connection's API credential in the transport, and adds the Antigravity
+  seat, reference images sent to a seat and a kept yes at a gate
+  (`nika consent`). A run reaches an MCP server only while its approval is on
+  record, so a project approves each server once more
+  (`nika mcp approve <server>`); a `*` in `permits.tools` stops at `/` and at
+  the namespace colon (`mcp:*` becomes `mcp:**`); `nika check` judges agents
+  and child workflow calls under the order law and refuses an agent that
+  holds the three trifecta legs by itself; a run whose project or MCP state
+  files change while it runs fails `NIKA-1713`; a tool's own `cost_usd` is
+  spend only for the media builtins the engine bills; and prices come from
+  the table of 2026-12-07. The engine is under Apache-2.0 from this release;
+  versions already published stay under AGPL-3.0-or-later. Its
+  [release notes](https://github.com/nika-open/nika/releases/tag/v0.127.0)
+  list the rest.
 - **The four native packages declare Apache-2.0.** They carry the engine, and
   Nika is under Apache-2.0 from 0.127.0; earlier versions stay under
   AGPL-3.0-or-later. The SDK itself was already Apache-2.0.
@@ -33,14 +75,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   then ships with the next engine release. `docs/testing.md` says how to
   resume a stopped train.
 
+### Fixed
+
+- **`traceVerify()` over HTTP reads the server's `exit`.** The server keeps
+  the tier the journal attained in `verdict` and carries a failed
+  verification in `exit` and `reason`, as the engine's served document says
+  to read them: a seal whose signature does not verify keeps `verdict: 'ok'`
+  beside `exit: 2`, which the package read as verified. `verified` now also
+  requires `exit` to be 0; from a server that sends no `exit`, the `reason`
+  decides, then the word. `NikaTraceVerifyResult` types `exit`.
+
 ### Documentation
 
+- The README, `SECURITY.md` and `AGENTS.md` call 0.127 the current release
+  line and 0.126.x the previous one. The README says the package bundles
+  `nika 0.127.0 (39f48250e)`, and its `nika check` excerpt, rerun on
+  0.127.0, reads as it did on 0.126.1 but for the date of the price table,
+  2026-12-07.
+- `docs/upgrading-to-0.123.md` gains « From 0.126 to 0.127 »: the same
+  protocol and served document, the `traceVerify()` fix, the MCP approvals
+  to record again, the `permits.tools` globs, the files 0.127 refuses that
+  0.126.1 accepted, the data a run returns differently, the gate a kept yes
+  passes and the new frame kinds. Its steps install 0.127.0, name the image
+  `ghcr.io/nika-open/nika:0.127.0` and say why a macOS server restarts, its
+  table adds the 0.127 pair, and it links the engine's 0.127.0 release
+  notes. `docs/compile.md` adds 0.127.0 to the engine history,
+  `docs/glossary.md`, `docs/http-api.md` and `docs/README.md` add 0.127 to
+  the protocol-2 engines, and `docs/architecture.md`, `docs/runs.md` and
+  `docs/migrating-to-0.116.md` name 0.127.0.
 - The recordings and the `sdk-doors` illustration under `media/` are
   recorded again from the published 0.126.1 package and its bundled engine
   `nika 0.126.1 (26662fda8)`; their captions, the README and the docs that
   embed them name 0.126.1. The media renderer sets `NIKA_HARNESS_HOSTS=off`
   for every scene, as the doors capture did: no engine process looks for or
-  starts an agent host program while the media are made.
+  starts an agent host program while the media are made. They are recorded
+  again from the published 0.127.0 in a separate change.
 
 ## [0.126.1] - 2026-12-03
 

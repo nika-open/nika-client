@@ -147,7 +147,7 @@ no network.
 `nika check` is the static audit that runs before any model is called: what
 the workflow will do, which models and tools it uses, what it may touch and
 what it can cost. An excerpt of its report for the file above, on engine
-0.126.1:
+0.127.0:
 
 ```text
 nika check · hello.nika
@@ -155,7 +155,7 @@ nika check · hello.nika
       wave 1 greeting (infer · mock/echo)
  ✔ MODELS   1 model resolves in this binary · this machine's paths on the ACCESS line
  ✔ ACCESS   mock/echo → mock (mock · local · observed) · mock · this model route never dials
- ✔ COST     $0.0000 – $0.0000 worst-case output ceiling · prompts, exec + mcp unpriced · prices 2026-11-24
+ ✔ COST     $0.0000 – $0.0000 worst-case output ceiling · prompts, exec + mcp unpriced · prices 2026-12-07
  …
  ✔ PERMITS  literal + const: args fit the boundary · computed programs, paths + symlinks are the RUN's verdict
  ✔ TRIFECTA no lethal trifecta over the declared permits: without a human gate
@@ -622,10 +622,10 @@ More causes, and every error class, are in
 npm install @nika-open/nika
 ```
 
-**Status.** 0.126 is the current release line. Work stays focused on
+**Status.** 0.127 is the current release line. Work stays focused on
 maintenance, security and the media capabilities workflows need; native
-video is planned for a later release. The 0.125.x line is the previous line.
-Read the [known limits](https://docs.nika.sh/changelog/known-limits) of 0.126
+video is planned for a later release. The 0.126.x line is the previous line.
+Read the [known limits](https://docs.nika.sh/changelog/known-limits) of 0.127
 before you build on it.
 
 - **Node.js 22 or newer.** That is the tested floor. On an older Node.js, npm
@@ -656,8 +656,8 @@ The `package.json` subpath is exported for CommonJS, ESM build tools and CI
 pin checks. It reports the installed package, not a moving registry tag.
 
 **Package and engine move together.** Each package version bundles the engine
-with the same number, the one it was tested with: 0.126.1 bundles
-`nika 0.126.1 (26662fda8)` and speaks its machine protocol, 2, as 0.123 did.
+with the same number, the one it was tested with: 0.127.0 bundles
+`nika 0.127.0 (39f48250e)` and speaks its machine protocol, 2, as 0.123 did.
 It refuses an engine or server on another generation (0.122 and older speak 1)
 at its identity probe (`nika --sdk-identity`, `GET /health`), before any job,
 with `NikaCompatibilityError`: upgrade the package and every `nika serve`
@@ -787,7 +787,7 @@ the tools and the rules.
 | 🦋 | [nika](https://github.com/nika-open/nika) | The engine and CLI: write, check, run and verify AI workflows |
 | 📖 | [nika-docs](https://github.com/nika-open/nika-docs) | The documentation, live at [docs.nika.sh](https://docs.nika.sh) |
 | 📜 | [nika-spec](https://github.com/nika-open/nika-spec) | The language specification and the suite that proves an engine follows it |
-| 🧩 | [nika-vscode](https://github.com/nika-open/nika-vscode) | The editor extension, frozen at 0.120 and not qualified with 0.126: use `nika lsp` and the JSON Schema |
+| 🧩 | [nika-vscode](https://github.com/nika-open/nika-vscode) | The editor extension, frozen at 0.120 and not qualified with 0.127: use `nika lsp` and the JSON Schema |
 | 🟦 | **[nika-client](https://github.com/nika-open/nika-client)** | **Run and verify workflows from TypeScript** |
 | ✅ | [nika-action](https://github.com/nika-open/nika-action) | A GitHub Action that posts a `nika check` verdict on your pull requests |
 | 🚀 | [nika-actions-starter](https://github.com/nika-open/nika-actions-starter) | A ready template: workflows, editor setup and CI from the first push |

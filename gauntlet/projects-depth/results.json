@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "engine": "nika 0.126.1 (26662fda8)",
-  "package": "nika-open-nika-0.126.1.tgz",
-  "package_sha256": "709efac751ee9166f476af9f00e5c5ff4198d8dc59fdc9af8c86d7d5964daae1",
+  "engine": "nika 0.127.0 (39f48250e)",
+  "package": "nika-open-nika-0.127.0.tgz",
+  "package_sha256": "7b210680a8dc5549aa0f8ba726a6078954bb1ca565c35c90264de5049d176a5b",
   "install_mode": "npm pack + isolated npm install --omit=optional + explicit NIKA_BIN",
   "projects": [
     {
@@ -112,7 +112,7 @@
         "verdict": "sealed",
         "reason": "sealed",
         "verified": true,
-        "trace_id": "01a23a296efb766287cfc3033bbc72c8"
+        "trace_id": "01a25befeda771a48bc49b0175e04175"
       },
       "mismatched_trace_rejected": true,
       "deterministic_cost_cap_usd": 0,

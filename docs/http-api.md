@@ -57,7 +57,7 @@ latest attempt, as before.
 - Tokens must contain 32–512 visible ASCII bytes and are never sent to
   `/health`.
 - `GET /health` must name machine protocol 2, the generation of engines
-  0.123, 0.124, 0.125 and 0.126, the engine this package bundles. A resident on another
+  0.123, 0.124, 0.125, 0.126 and 0.127, the engine this package bundles. A resident on another
   generation (0.122 and older speak 1) is refused with `NikaCompatibilityError`
   (`capability: 'engineIdentity'`) before any other request. A local engine
   that captures a snapshot or observes a compile must report the same
