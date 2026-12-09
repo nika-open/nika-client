@@ -34,17 +34,20 @@ and what a run returns:
   `exit` and `reason`, as the engine's served document says to read them:
   a seal whose signature does not verify keeps `verdict: 'ok'` beside
   `exit: 2`. `verified` now also requires `exit` to be 0; from a server that
-  sends no `exit`, the `reason` decides. The result types `exit` and the
-  reasons `intact`, `forged` and `gap`.
-
+  sends no `exit`, the `reason` decides. The result types `exit`.
 - **Approve each MCP server once more.** A run reaches an MCP server only
   while its approval is on record for the project: `nika mcp approve
   <server>` now records it under `~/.nika/guard/`, so approve under the home
   your engine or `nika serve` runs with. Until a server approved before 0.127
   is approved again, a call to its tools is refused with `NIKA-MCP-006`
   before any process starts or any request leaves, and `nika check` reports
-  an `mcp-pins` hint. A run whose `nika.yaml` or MCP state files
-  (`.nika/mcp_servers.json`, `.nika/mcp_pins.json`) change while it runs
+  an `mcp-pins` hint. A server whose tool list holds a name the engine's
+  Unicode 16.0 rule refuses (an empty name, one past 128 code points, or one
+  with a control, format, white-space or default-ignorable code point) is
+  refused at `nika mcp approve` and, once approved, fails to connect with
+  `NIKA-MCP-002` until the server renames that tool. A run whose `nika.yaml`
+  or MCP state files (`.nika/mcp_servers.json`, `.nika/mcp_pins.json`)
+  change while it runs
   fails `NIKA-1713` with the cause `refused`, and does not resume; while a
   project file such a run changed keeps that content, every run that guards
   it is refused with `NIKA-1713` before any event.
@@ -73,6 +76,12 @@ and what a run returns:
   write (`NIKA-AUTH-012`). A `cost_usd` in a tool's own output is spend only
   for `nika:image_generate` and `nika:tts_generate`: an MCP tool's figure
   stays in its output and no longer counts toward the total or `maxCostUsd`.
+  A refused read of `nika:chart`'s `data.path`, `nika:image_fx`'s input or
+  `nika:image_generate`'s edit inputs keeps its code (`NIKA-SEC-004`,
+  `NIKA-AUTH-012`) instead of reading as the tool's own read failure. Where
+  a default reads the seat order, as `access: 'harness'` does, a gemini-cli
+  seat now ranks after every other ready seat (alone, it is still picked),
+  and an OpenCode seat runs only when named.
   The engine ships no MCP price yet: under a cost cap an MCP call runs and
   counts as unpriced, a total beside it reads as a floor, and what the
   service bills comes on top. A run whose every model rides a seat is no
@@ -82,8 +91,8 @@ and what a run returns:
   2026-11-24 refuses its cost replay. At a stop, an unwind task that already
   ran is no longer reported `cancelled`.
 - **A gate can pass on a kept yes.** `nika consent grant`, typed at a
-  terminal after a yes the person typed there, keeps that yes. A fresh run of
-  the unchanged workflow, such as one this package starts, then passes that
+  terminal after a yes the person typed there, keeps that yes. A fresh
+  `nika run` of the unchanged workflow, or an armed beat, then passes that
   confirm gate on the record instead of pausing, journaled with the source
   `standing` and a `consent_reused` frame. A gate with a `default:`, a
   resumed run and a run where an agent host is detected never use a record.

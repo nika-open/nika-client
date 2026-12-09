@@ -83,8 +83,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   to read them: a seal whose signature does not verify keeps `verdict: 'ok'`
   beside `exit: 2`, which the package read as verified. `verified` now also
   requires `exit` to be 0; from a server that sends no `exit`, the `reason`
-  decides, then the word. `NikaTraceVerifyResult` types `exit` and the
-  reasons `intact`, `forged` and `gap`.
+  decides, then the word. `NikaTraceVerifyResult` types `exit`.
 
 ### Documentation
 
