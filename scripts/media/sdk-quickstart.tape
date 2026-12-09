@@ -19,7 +19,7 @@ Enter
 Sleep 400ms
 Show
 
-Type "npm install @nika-open/nika@0.126.1"
+Type "npm install @nika-open/nika@0.127.0"
 Sleep 300ms
 Enter
 Wait@120s
