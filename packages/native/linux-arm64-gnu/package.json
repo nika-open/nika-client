@@ -1,6 +1,6 @@
 {
   "name": "@nika-open/nika-linux-arm64",
-  "version": "0.126.1",
+  "version": "0.127.0",
   "description": "Nika native engine payload for Linux arm64 GNU",
   "license": "Apache-2.0",
   "os": [

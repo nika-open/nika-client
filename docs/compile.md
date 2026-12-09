@@ -471,14 +471,19 @@ releases that keep both once more: each served document differs from
 capabilities. 0.126.0 and 0.126.1 open the 0.126 line as corrective
 releases that keep both again: each served document differs from 0.125.2's
 only by its version, and each health answer lists the same capabilities.
-0.126.1 is the engine this package version bundles. This package refuses
+0.127.0 keeps both once more: its served document differs from 0.126.1's
+only by its version, and its health answer lists the same capabilities. Its
+compile door reads the MCP approvals the engine now records: a server whose
+tools the pins approve but whose approval is not on record gets an
+`mcp-pins` hint and is held, with `nika mcp approve <server>` as the repair.
+0.127.0 is the engine this package version bundles. This package refuses
 an engine on protocol 1 at its identity. An engine without a flag answers
 with a usage error; a server without a field answers
 `422 malformed_compile_request`.
 Point `NIKA_BIN` (or `bin`) at the engine you mean to use.
 
 The pinned `openapi.json` and `src/generated/openapi.d.ts` are the default
-document of the engine 0.126.1 resident and the types generated from it;
+document of the engine 0.127.0 resident and the types generated from it;
 the release proves both against the released `nika serve`. The
 generation-2 types are written by hand from the engine source at tag
 `v0.123.0`: `crates/nika-serve/src/server/compile/v2.rs`,

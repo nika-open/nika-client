@@ -1,6 +1,6 @@
 {
-  "engine": "nika 0.126.1 (26662fda8)",
-  "package": "nika-open-nika-0.126.1.tgz",
+  "engine": "nika 0.127.0 (39f48250e)",
+  "package": "nika-open-nika-0.127.0.tgz",
   "install_mode": "npm pack + npm install --omit=optional + explicit NIKA_BIN",
   "projects": [
     {

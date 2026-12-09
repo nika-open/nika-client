@@ -11,10 +11,10 @@ the bundled engine (or `bin`/`NIKA_BIN`) as a child process; with
 (`--workflows` + `--token-file`). The engine is `nika-open/nika` and
 the language spec is `nika-open/nika-spec` (both Apache-2.0). Each package
 version bundles the engine with the same number and speaks its machine
-protocol (2 for 0.123, 0.124, 0.125 and 0.126). 0.126 is the current
-release line. Work stays focused on maintenance, security and the media
-capabilities workflows need; native video is planned for a later release.
-The 0.125.x line is the previous line.
+protocol (2 for 0.123, 0.124, 0.125, 0.126 and 0.127). 0.127 is the
+current release line. Work stays focused on maintenance, security and the
+media capabilities workflows need; native video is planned for a later
+release. The 0.126.x line is the previous line.
 
 User documentation: `README.md` (the entry) and `docs/*.md` (shipped in the
 npm package); runnable programs in `examples/`; recordings and one labelled

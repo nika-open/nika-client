@@ -1,5 +1,5 @@
 # Premerge qualification pin: exact nika-open/nika commit.
 # Not ENGINE_PIN and not a release receipt.
-# Release train 0.126.1: the commit engine tag v0.126.1 names (nika#1999),
-# `nika 0.126.1 (26662fda8)` (test/engine-pins.test.ts keeps ENGINE_CANDIDATE equal).
-26662fda81cfe721b8813b1a9ff0e885640ad2db
+# Release train 0.127.0: the commit engine tag v0.127.0 names (nika#2191),
+# `nika 0.127.0 (39f48250e)` (test/engine-pins.test.ts keeps ENGINE_CANDIDATE equal).
+39f48250ef65fb105356d9b154570bd1f30886ca

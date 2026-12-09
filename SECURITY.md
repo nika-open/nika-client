@@ -7,14 +7,14 @@ handling, transport, and dependency supply chain matter.
 
 ## Supported Versions
 
-0.126 is the current release line. Work stays focused on maintenance,
+0.127 is the current release line. Work stays focused on maintenance,
 security and the media capabilities workflows need; native video is planned
-for a later release. The **0.126.x** line (the latest published package
-version) and `main` receive fixes, which ship as 0.126.x releases of
-`@nika-open/nika`. Older versions, including the previous 0.125.x line, and
+for a later release. The **0.127.x** line (the latest published package
+version) and `main` receive fixes, which ship as 0.127.x releases of
+`@nika-open/nika`. Older versions, including the previous 0.126.x line, and
 the retired `@supernovae-st/nika` and `@supernovae-st/nika-client` package
 names, receive none. See the
-[known limits](https://docs.nika.sh/changelog/known-limits) of 0.126.
+[known limits](https://docs.nika.sh/changelog/known-limits) of 0.127.
 
 ## Reporting a Vulnerability
 
