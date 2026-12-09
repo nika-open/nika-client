@@ -571,8 +571,8 @@
       "pipeline": {
         "repository": "https://github.com/nika-open/nika",
         "path": "scripts/media/motion/intent-to-proof",
-        "tag": "v0.126.1",
-        "commit": "26662fda81cfe721b8813b1a9ff0e885640ad2db",
+        "tag": "v0.127.0",
+        "commit": "39f48250ef65fb105356d9b154570bd1f30886ca",
         "clip": {
           "file": "scripts/media/motion/intent-to-proof/clips/sdk-doors.mjs",
           "sha256": "bd69c0927a4cb2c276fd99d9d216995dc93b71363ff8edbdf6c32abb44caf7d3"
@@ -585,21 +585,22 @@
             "change": "one line added to the environment the capture builds for its children, NIKA_HARNESS_HOSTS: 'off': no engine process looks for or starts an agent host program"
           }
         },
-        "note": "the pipeline ran from a copy of the v0.126.1 tree taken with git archive; its clip, capture script and drivers are byte for byte those of nika-open/nika#1936 (merged as 4962e0cf5), and the capture ran with the one environment line above added to its copy. The engine repository at v0.126.1 holds the 0.125.2 capture and exports, so this capture and these exports are recorded here by hash",
+        "note": "the pipeline ran from a copy of the v0.127.0 tree taken with git archive; its clip, capture script and drivers are byte for byte those of nika-open/nika#1936 (merged as 4962e0cf5), and the capture ran with the one environment line above added to its copy. The engine repository at v0.127.0 holds the 0.125.2 capture and exports, so this capture and these exports are recorded here by hash",
         "checks": "the clip refuses to render when a captured fact changes; strict readability audit passed (29 must-read lines, none below the reading floor)",
         "rendered": {
-          "date": "2026-12-07",
+          "date": "2026-12-09",
           "node": "v22.22.2",
           "canvas": "@napi-rs/canvas 1.2.1, from the pipeline lockfile",
           "fonts": "static cuts built by tools/build-fonts.py with fontTools 4.62.1",
-          "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers"
+          "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+          "workers": "npm run clip -- sdk-doors --workers 2: two frame workers; each frame is a function of its time alone, so the count changes no frame"
         }
       },
       "capture": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "package": {
           "name": "@nika-open/nika",
-          "version": "0.126.1",
+          "version": "0.127.0",
           "registry": "https://registry.npmjs.org/",
           "added": [
             "nika",
@@ -607,20 +608,20 @@
           ]
         },
         "engine": {
-          "versionLine": "nika 0.126.1 (26662fda8)",
+          "versionLine": "nika 0.127.0 (39f48250e)",
           "machineProtocolVersion": 2,
-          "specSha": "93188b7ef3f777707775815dece4f5efb5d1e265",
-          "payload": "@nika-open/nika-darwin-arm64@0.126.1",
-          "payloadSha256": "6f9ff7e4db16334cfee67b9adf2b4a49f543f0172eec38d98751457563e2c102",
+          "specSha": "cf296b9e0156d7f02a102a9139b317fd56ecf293",
+          "payload": "@nika-open/nika-darwin-arm64@0.127.0",
+          "payloadSha256": "68af8bf4e0f879f9a035b859da785476f78b4db7b7056ada7da94d3b0eb63d6b",
           "payloadMatchesIntegrityJson": true,
           "release": {
-            "tag": "v0.126.1",
-            "commit": "26662fda81cfe721b8813b1a9ff0e885640ad2db"
+            "tag": "v0.127.0",
+            "commit": "39f48250ef65fb105356d9b154570bd1f30886ca"
           }
         },
-        "serve": "nika serve 0.126.1 (26662fda8) on a free loopback port, with a 0600 token file that was never printed and the scratch home's signing key",
+        "serve": "nika serve 0.127.0 (39f48250e) on a free loopback port, with a 0600 token file that was never printed and the scratch home's signing key",
         "serverDoor": {
-          "driver": "https://github.com/nika-open/nika/blob/26662fda81cfe721b8813b1a9ff0e885640ad2db/scripts/media/capture/sdk-doors/remote.mts",
+          "driver": "https://github.com/nika-open/nika/blob/39f48250ef65fb105356d9b154570bd1f30886ca/scripts/media/capture/sdk-doors/remote.mts",
           "lines": [
             "const nika = new Nika({ url, token, allowInsecureHttp: true });",
             "const run = await nika.run<{ greeting: string }>('hello.nika', { idempotencyKey });"
@@ -639,18 +640,18 @@
           "sameAsThisReadme": true
         },
         "raw": {
-          "media/raw/sdk-doors-versions.json": "2bc2df065be3591441cc466b8b326b9fbc24287e45b7f960249ae0d2446970f1",
-          "media/raw/sdk-doors-local.json": "b3b007964d6b7c7b71451094438023249c33f46d66e455bad2cdb8cbe763fefd",
-          "media/raw/sdk-doors-remote.json": "d4512a5ab553f5a5ed1c6b70f92ed6626e89093029e0236dee097baa7a1bd2c8",
-          "media/raw/sdk-doors-check.txt": "58e747917487ce5c59f1ea1b17ee05bbda9906bb691570a6eb0c8a7302b709be",
+          "media/raw/sdk-doors-versions.json": "0fa89fed8325b138d777dec27a071c474b04c00a5d27f2c32b588a4ac36e22d7",
+          "media/raw/sdk-doors-local.json": "bbb6fa73954dfa28b01d52fa7746dd7593bd652a422c9e7f70fdbd84017956f6",
+          "media/raw/sdk-doors-remote.json": "23ce19b9b1837f7f686af4b92d58dcf3056ed732c1e37aeb603053b8e711e94f",
+          "media/raw/sdk-doors-check.txt": "fa036e1b7ed341d286b6c6b281494b8b36754122ae4e9e484d519a14c11e6df5",
           "media/raw/sdk-doors-check-red.txt": "c1ef0b711f4ecf7d9f22090016057be429a40c4c344642835daa4d986cd2a16c",
           "media/raw/sdk-doors-list-files.nika": "04424095f94e26fc6a1af98ebc52f5be75b9fff82c29a6777406ed7d5b89bf7e"
         }
       },
       "outputs": {
         "media/gifs/sdk-doors.gif": {
-          "bytes": 2855885,
-          "sha256": "af6e7858c1c8879c82b2663e25f4936659bfbd0c9b4ba70dbd14c925066fb338",
+          "bytes": 2854510,
+          "sha256": "a6bdf7a8b166b2b29d608305aa14b0deab116cc2d594874c9deadf2102136214",
           "pipelineOutput": "media/gifs/sdk-doors.optimized.gif",
           "codec": "gif",
           "pixFmt": "bgra",
@@ -662,8 +663,8 @@
           "audioStreams": 0
         },
         "media/videos/sdk-doors.mp4": {
-          "bytes": 2222093,
-          "sha256": "1c2bccb5896fb9c186920eaac07e0234c26a3e25c843a3307bb39440ac2f9937",
+          "bytes": 2225540,
+          "sha256": "3ae81f2bde941182783f3a311bf136420197d00d700c3eea72d18d12ce2b3647",
           "pipelineOutput": "media/videos/sdk-doors.mp4",
           "codec": "h264",
           "pixFmt": "yuv420p",
@@ -676,8 +677,8 @@
           "faststart": true
         },
         "media/stills/sdk-doors.png": {
-          "bytes": 896629,
-          "sha256": "477a65ad05608214fe09459e562df636894a47638af82191eceda67e5787078e",
+          "bytes": 896312,
+          "sha256": "36ed42da18df9569046e7515dba0706b8dbf16e7ed0c6be071e4e95b8f6272ba",
           "pipelineOutput": "media/posters/sdk-doors.png",
           "width": 1600,
           "height": 900,

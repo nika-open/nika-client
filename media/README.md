@@ -69,9 +69,9 @@ is an animated diagram of how the package runs a workflow through either door
 (README, "What happens underneath").
 
 - **Captured:** every line of code, event kind, verdict, hash, refusal code and
-  version on screen. They come from one capture on 7 December 2026 (UTC):
-  `@nika-open/nika@0.126.1` installed from the registry, its bundled
-  engine `nika 0.126.1 (26662fda8)`, and `nika serve` 0.126.1 on a loopback
+  version on screen. They come from one capture on 9 December 2026 (UTC):
+  `@nika-open/nika@0.127.0` installed from the registry, its bundled
+  engine `nika 0.127.0 (39f48250e)`, and `nika serve` 0.127.0 on a loopback
   port with a `0600` token file that was never printed, in a scratch `HOME`
   with `NIKA_KEYCHAIN=off` and `NIKA_HARNESS_HOSTS=off`, running
   `mock/echo`. `demo.mts` and `hello.nika` on screen are the repository
@@ -86,11 +86,11 @@ is an animated diagram of how the package runs a workflow through either door
   takes 25 seconds and shows the two doors side by side, where the capture
   ran them one after the other.
 - **Rendered by** the engine repository's motion pipeline
-  ([`scripts/media/motion/intent-to-proof`](https://github.com/nika-open/nika/tree/26662fda81cfe721b8813b1a9ff0e885640ad2db/scripts/media/motion/intent-to-proof)
-  at the tag `v0.126.1` (`26662fda8`), whose clip and capture script are
+  ([`scripts/media/motion/intent-to-proof`](https://github.com/nika-open/nika/tree/39f48250ef65fb105356d9b154570bd1f30886ca/scripts/media/motion/intent-to-proof)
+  at the tag `v0.127.0` (`39f48250e`), whose clip and capture script are
   those of nika-open/nika#1936), which refuses to render when a captured
   fact changes; the render passed the pipeline's strict readability audit.
-  The capture (`node scripts/media/capture/sdk-doors.mjs --version 0.126.1`)
+  The capture (`node scripts/media/capture/sdk-doors.mjs --version 0.127.0`)
   and the render (`npm run clip -- sdk-doors`) ran from a copy of that tree
   taken with `git archive`. The copy of the capture script adds one line to
   the environment it builds for its children, `NIKA_HARNESS_HOSTS: 'off'`,
