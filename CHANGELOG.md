@@ -7,7 +7,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.129.0] - 2026-12-21
+
+### Changed
+
+- **Release train 0.129.0, in lockstep with engine `v0.129.0`.** The machine
+  protocol stays 2. `package.json` is 0.129.0 and `sync:native-versions` moved
+  the four native payload manifests, the `optionalDependencies` and the
+  lockfile with it. `ENGINE_QUAL_PIN` and `ENGINE_CANDIDATE` name the commit
+  engine tag `v0.129.0` names (`nika 0.129.0 (2dca9ccbe)`). The package's API
+  is the one of 0.127.0. Engine 0.128 had no package release.
+- The pinned `openapi.json` and `src/generated/openapi.d.ts` are the served
+  document of the released engine 0.129.0. It differs from 0.127.0's in
+  `info.version` only, a live `nika serve` 0.129.0 serves that same document,
+  and the types generated from it are unchanged. Its `/health` and
+  `--sdk-identity` answers differ from 0.127.0's only by the engine version,
+  the build sha and the embedded spec commit (`a165fdd`): machine protocol 2,
+  the same format versions and the same capabilities.
+- The five committed gauntlet ledgers were recorded again against the
+  verified public binary, with `NIKA_HARNESS_HOSTS=off`: the 100-workflow
+  corpus, the hostile suite (14/14, 72 real engine runs), the five mini-SaaS
+  projects, the six depth projects and the two-process recovery. Every
+  behavioral verdict is the one 0.127.0 recorded, and the 100 corpus output
+  hashes and the six consumer app digests are unchanged: only the engine and
+  package identities, the pack digest, one fresh trace and job identifier
+  and timings moved. A full replay into a scratch directory, one-door and
+  compile parity included, then matched every committed ledger
+  (`check:release-replay`).
+- Engines 0.128 and 0.129 change what a project meets. A workflow named by an
+  absolute path keeps its trace in its own project, so `receipt.trace_path` is
+  then absolute; a failed local run's `error` carries the task's `details`; a
+  `nika:fetch` a bot wall answers fails instead of returning an empty page;
+  the engine makes the folders a workflow may write, so a plain `mkdir` of one
+  fails; an agent seat's shell command is refused instead of pausing the run;
+  and an answer to a run paused by an earlier engine is refused. The
+  [upgrade page](docs/upgrading-to-0.123.md) says what to change, and the
+  engine's release notes
+  ([0.128.0](https://github.com/nika-open/nika/releases/tag/v0.128.0),
+  [0.128.1](https://github.com/nika-open/nika/releases/tag/v0.128.1),
+  [0.129.0](https://github.com/nika-open/nika/releases/tag/v0.129.0)) list
+  the rest.
+
 ### Documentation
+
+- The docs that described what 0.129 changes follow it: which ask of an agent
+  seat pauses a run, and where a local trace is written.
 
 - The recordings and the `sdk-doors` illustration under `media/` are
   recorded again from the published 0.127.0 package and its bundled engine

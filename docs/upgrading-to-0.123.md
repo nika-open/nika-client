@@ -1,7 +1,7 @@
 # Upgrading to 0.123
 
-`@nika-open/nika` 0.127.0 bundles engine 0.127.0
-(`nika 0.127.0 (39f48250e)`) and speaks its machine protocol, **2**, as
+`@nika-open/nika` 0.129.0 bundles engine 0.129.0
+(`nika 0.129.0 (2dca9ccbe)`) and speaks its machine protocol, **2**, as
 0.123 did. Engines and servers up to 0.122 speak protocol 1. Each package
 version pairs with one protocol generation, so the move from 0.120.x is one
 rule:
@@ -10,15 +10,75 @@ rule:
 
 | Your package | Your engine or server | Result |
 |---|---|---|
-| 0.127.x | 0.127.x | works: the pair this package is tested with |
-| 0.123.x, 0.124.x, 0.125.x, 0.126.x or 0.127.x | 0.123.x, 0.124.x, 0.125.x, 0.126.x or 0.127.x | passes the identity probe (one protocol, 2); each call still checks the capability it needs (`artifacts` needs engine 0.123.2 or later) |
-| 0.123.x, 0.124.x, 0.125.x, 0.126.x or 0.127.x | 0.122 and older (protocol 1) | refused at the identity probe, before any job: `NikaCompatibilityError`, `capability: 'engineIdentity'`, naming the engine version |
+| 0.129.x | 0.129.x | works: the pair this package is tested with |
+| 0.123.x to 0.127.x, or 0.129.x | 0.123.x to 0.129.x | passes the identity probe (one protocol, 2); each call still checks the capability it needs (`artifacts` needs engine 0.123.2 or later) |
+| 0.123.x to 0.127.x, or 0.129.x | 0.122 and older (protocol 1) | refused at the identity probe, before any job: `NikaCompatibilityError`, `capability: 'engineIdentity'`, naming the engine version |
 | 0.120.3 | 0.120.x | works; that pair stays as it was |
 | 0.120.3 | 0.123.x or later | refused at identity by the 0.120.3 package |
 
 Engines 0.121 and 0.122 have no matching package: they already sent compile
 questions of type `choice` while announcing protocol 1, which the 0.120.3
-package refuses as a protocol error.
+package refuses as a protocol error. Engine 0.128 had no package release:
+the package goes from 0.127.0 to 0.129.0.
+
+## From 0.127 to 0.129: the same protocol
+
+0.129 keeps machine protocol 2, and its served document and health answer
+are those of 0.127.0 apart from the version, the build and the embedded spec
+commit: no route, schema or capability changes. The 0.129.0 package is the
+API of 0.127.0 on the new engine. This section covers engine 0.128 too. What
+changes is what the engine accepts, where a local trace is written and what a
+run returns:
+
+- **A local trace follows the workflow's project.** A workflow you name by an
+  absolute path keeps its trace in the folder of the nearest `nika.yaml`
+  above it, else in the workflow's own folder when that is outside the folder
+  the engine was started from. It used to be written under the working
+  directory of your app. `receipt.trace_path` is then an absolute path, and
+  `traceVerify(receipt)` reads it as before. If your code joins that value to
+  its own working directory, or cleans up `.nika/traces/` there, change it.
+  Trace retention now keeps the ten newest failed runs of a workflow and its
+  ten newest other ones.
+- **A failure says why.** `result.error` of a local run carries the failed
+  task's `details` when it has some: a failed `nika:fetch` names its class in
+  `details.failure` (`status`, `timeout`, `dns`, `connect`, `tls`,
+  `challenge` and others). They come with the secrets of the run masked, and
+  at most 64 KiB of them.
+- **A bot challenge is a failure.** A `nika:fetch` with no `response:` used to
+  return an empty page as a success when a bot wall answered `202`; it now
+  fails with `details.failure: 'challenge'`. A workflow that reads such an
+  answer itself declares `response:`.
+- **Folders a workflow may write.** Before an `exec:` command starts, the
+  engine makes the folders the workflow's write grants name (`out/**` or
+  `out/`). A plain `mkdir out` under such a grant now fails with
+  `File exists`: drop it or write `mkdir -p`. On macOS a granted folder can be
+  emptied by a command, not removed or renamed, so `rm -rf out && mkdir out`
+  fails too.
+- **More files are refused before they run.** A task that binds a task's
+  output beside its error, when no state admits both, is `NIKA-DAG-006`. A
+  child workflow that cannot start stops the parent before its first task,
+  with the child's own access code (`NIKA-1800`, `NIKA-1803`). Run
+  `./node_modules/.bin/nika check` on your workflows before you switch.
+- **An agent seat no longer pauses for a shell command.** A command a seat
+  asks to run in its own shell is refused, whatever `permits.exec` grants,
+  and the agent goes on: give the workflow an `exec:` task instead. Its web
+  fetches are settled by `permits.net.http`. Only an approval of one of the
+  seat's own MCP tool calls still pauses the run. The Codex seat now runs
+  codex-acp 2.x and the Claude Code seat claude-agent-acp 0.118.1;
+  `nika doctor` names an older adapter with the command that updates it.
+- **Answer paused runs before you upgrade.** An answer to an approval gate is
+  bound to the tasks behind it as they were when the question was asked. A
+  run paused by an earlier engine carries no such record, so its answer is
+  refused with `approval.content_mismatch` (`NIKA-SEC-010`); resuming it
+  without an answer asks again.
+- **Prices.** Two OpenRouter models are admitted at the prices listed on
+  2026-12-19: under a `maxCostUsd` below about $0.21 for GLM 5.3 Flash or
+  $0.35 for MiMo V2.6 Flash, a call is refused before it starts.
+- **New in the engine, through your files.** An `infer:` or `agent:` task may
+  choose its own access path and name the routes that take its place
+  (`fallback:`), `infer:` has a bounded `classify:`, `nika:fetch` returns
+  response headers and links, and a `nika:write` marked `keep_on_failure:
+  true` stays when the run fails.
 
 ## From 0.126 to 0.127: the same protocol
 
@@ -317,12 +377,12 @@ lists it):
 
 ## Steps
 
-1. **Update the package.** `npm install @nika-open/nika@0.127.0`, then
+1. **Update the package.** `npm install @nika-open/nika@0.129.0`, then
    check what you installed:
 
    ```sh
-   node -p "require('@nika-open/nika/package.json').version"       # 0.127.0
-   ./node_modules/.bin/nika --version                              # nika 0.127.0 (39f48250e)
+   node -p "require('@nika-open/nika/package.json').version"       # 0.129.0
+   ./node_modules/.bin/nika --version                              # nika 0.129.0 (2dca9ccbe)
    ```
 
 2. **Point `NIKA_BIN` at a 0.123 or later engine, or unset it.** An explicit `bin` or
@@ -330,10 +390,10 @@ lists it):
    command refuses a protocol-1 engine there too
    (`NIKA_BIN=<a 0.122 binary> npx nika --version` exits 1).
 
-3. **Upgrade each server.** Install engine 0.127.0 where your `nika serve`
+3. **Upgrade each server.** Install engine 0.129.0 where your `nika serve`
    runs (`brew install nika-open/tap/nika`,
    `curl -LsSf https://nika.sh/install.sh | sh`, or the container image
-   `ghcr.io/nika-open/nika:0.127.0`). Keep a copy of its state root first if
+   `ghcr.io/nika-open/nika:0.129.0`). Keep a copy of its state root first if
    you may need to go back to 0.124: the new server moves its job store to
    format 4, which older engines refuse. Stop the old server as usual
    (Ctrl-C drains running and queued jobs for up to 30 seconds), and start
@@ -343,7 +403,7 @@ lists it):
    Then check its identity:
 
    ```sh
-   curl -s http://127.0.0.1:8787/health   # "engineVersion":"0.127.0", "machineProtocolVersion":2
+   curl -s http://127.0.0.1:8787/health   # "engineVersion":"0.129.0", "machineProtocolVersion":2
    ```
 
 4. **Run your tests against the new pair.** Nothing in `check`, `run`,
@@ -351,8 +411,8 @@ lists it):
    changed its signature: 0.123.0, 0.124.0 and 0.124.2 only add exports,
    0.124.1 one optional field, `verdicts.network_tasks`, 0.124.3 one
    method, `accessOffer`, with its types, and 0.124.4, 0.124.5, 0.125.0,
-   0.125.1, 0.125.2 and 0.126.1 nothing, and 0.127.0 one optional field on
-   the `traceVerify()` result, `exit`. The changes are in the data those
+   0.125.1, 0.125.2 and 0.126.1 nothing, 0.127.0 one optional field on
+   the `traceVerify()` result, `exit`, and 0.129.0 nothing. The changes are in the data those
    methods return: from 0.123, in the sections above; from 0.120.x, below.
 
 ## What changed in the data from 0.120
@@ -396,8 +456,11 @@ changes are in its release notes
 [0.125.2](https://github.com/nika-open/nika/releases/tag/v0.125.2),
 [0.126.0](https://github.com/nika-open/nika/releases/tag/v0.126.0),
 [0.126.1](https://github.com/nika-open/nika/releases/tag/v0.126.1),
-[0.127.0](https://github.com/nika-open/nika/releases/tag/v0.127.0)),
-and what 0.127 does not do yet is on the
+[0.127.0](https://github.com/nika-open/nika/releases/tag/v0.127.0),
+[0.128.0](https://github.com/nika-open/nika/releases/tag/v0.128.0),
+[0.128.1](https://github.com/nika-open/nika/releases/tag/v0.128.1),
+[0.129.0](https://github.com/nika-open/nika/releases/tag/v0.129.0)),
+and what 0.129 does not do yet is on the
 [known limits](https://docs.nika.sh/changelog/known-limits) page.
 
 ## Coming from 0.115 or 0.116

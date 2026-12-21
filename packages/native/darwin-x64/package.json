@@ -1,6 +1,6 @@
 {
   "name": "@nika-open/nika-darwin-x64",
-  "version": "0.127.0",
+  "version": "0.129.0",
   "description": "Nika native engine payload for macOS x64",
   "license": "Apache-2.0",
   "os": [
