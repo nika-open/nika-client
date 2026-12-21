@@ -1,8 +1,9 @@
 # Prove what ran: receipts, traces and signing keys
 
 Every run leaves a *trace*: a tamper-evident, hash-chained record of what
-happened, written by the engine (locally under `.nika/traces/` in its working
-directory). With a signing key, the engine also *seals* the trace: it signs
+happened, written by the engine (locally under `.nika/traces/`, in its working
+directory or, for a workflow named by an absolute path, in that workflow's
+project). With a signing key, the engine also *seals* the trace: it signs
 the record when the run ends. The run hands your code a *receipt*, and
 `traceVerify(receipt)` asks the engine to check the trace against it. The
 package never reads a trace or does cryptography itself.

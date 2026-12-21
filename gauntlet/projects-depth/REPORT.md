@@ -48,9 +48,27 @@ The historical paid-provider and three-pass trace ledgers remain useful prior
 evidence, but are explicitly labelled as historical 0.115 observations and are
 not release gates for the current candidate.
 
+## Public 0.129.0 replay
+
+The current replay uses public release engine `nika 0.129.0 (2dca9ccbe)`
+(the `nika-macos-arm64-0.129.0.tar.gz` archive of the v0.129.0 GitHub release,
+checked against its `SHA256SUMS`, the tag commit and its build attestation)
+with `nika-open-nika-0.129.0.tgz`, on 2026-12-21, in a cleared environment with
+a scratch `HOME`, a file run-signing key, `NIKA_KEYCHAIN=off` and
+`NIKA_HARNESS_HOSTS=off`. All six projects passed (6/6), the hostile suite
+14/14 with 72 real engine runs, and the local corpus, mini-SaaS and
+two-process recovery ledgers are green. The engine still speaks machine
+protocol 2. A full replay into a scratch directory (the corpus, the hostile
+suite, the packed projects, recovery, one-door and compile parity) then
+matched every committed ledger (`check:release-replay`), with the same pack
+digest. Against the 0.127.0 ledgers, only the engine and package identities,
+the pack digest, one fresh trace and job identifier and timings moved: the
+100 corpus output hashes, the six consumer app digests and every behavioral
+verdict are the same.
+
 ## Public 0.127.0 replay
 
-The current replay uses public release engine `nika 0.127.0 (39f48250e)`
+The previous public replay used engine `nika 0.127.0 (39f48250e)`
 (the `nika-macos-arm64-0.127.0.tar.gz` archive of the v0.127.0 GitHub release,
 checked against its `SHA256SUMS`, the tag commit and its build attestation,
 which the `nika-open/nika` release workflow signed at that tag) with
@@ -65,7 +83,8 @@ matched every committed ledger (`check:release-replay`), with the same pack
 digest. Against the 0.126.1 ledgers, only the engine and package identities,
 the pack digest, one fresh trace and job identifier and timings moved: the
 100 corpus output hashes, the six consumer app digests and every behavioral
-verdict are the same.
+verdict are the same. That ledger is historical; it is not the current release
+gate.
 
 ## Public 0.126.1 replay
 

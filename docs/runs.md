@@ -130,10 +130,11 @@ A paused run waits for an answer this package cannot give: `run()` has no
 way to answer a gate. On a local engine the question is on the native
 `workflow_paused` frame, an `engine.event` whose `raw.fields` hold it in the
 `message` row; answer it from a terminal with
-`nika run --resume <trace> --answer <task>=<value>`. From engine 0.124, a
-command a Codex seat asks to run outside its sandbox always pauses, whatever
-`permits.exec` grants, and its question names the command and the reason on
-one line (`Run command: curl -sS https://example.com (reason: …)`). One
+`nika run --resume <trace> --answer <task>=<value>`. From engine 0.129, a
+command an agent seat asks to run in its own shell is refused, whatever
+`permits.exec` grants, and the agent goes on; the one ask of a seat that
+still pauses the run is an approval of one of its own MCP tool calls, and
+its question names the server and the tool. One
 `--answer` decides one ask: an attempt that `retry:` replays asks again. A
 server's frames do not carry the question: the job reads `paused`.
 
@@ -666,5 +667,5 @@ for await (const e of run.events()) {
 
 **How long they stay.** The wrappers shipped unchanged next to the Run-owned
 lifecycle from 0.120.0, the first version published to npm with it, and they
-are still here in 0.127.0. If a later version removes them, its release notes
+are still here in 0.129.0. If a later version removes them, its release notes
 say so.

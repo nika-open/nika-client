@@ -33,8 +33,8 @@ const ABSENT = [
 ];
 
 // Live operations of the pinned contract that this package version does not
-// wrap. Engine 0.125.0 added them; the 0.125.0, 0.125.1, 0.125.2, 0.126.1 and
-// 0.127.0 packages are lockstep releases on engines that serve them
+// wrap. Engine 0.125.0 added them; the 0.125.0, 0.125.1, 0.125.2, 0.126.1,
+// 0.127.0 and 0.129.0 packages are lockstep releases on engines that serve them
 // unchanged, and the methods that call them are a later change.
 const NOT_WRAPPED = [
   ['get', '/v1/jobs', 'engine 0.125.0, capability jobList'],

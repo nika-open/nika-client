@@ -5,11 +5,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { verifyReleaseEvidence } from '../scripts/verify-release-evidence.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const VERSION = '0.127.0';
-// The engine the 0.127.0 ledgers record: the public v0.127.0 binary's
-// `nika --version`, the commit tag v0.127.0 names.
-const ENGINE = 'nika 0.127.0 (39f48250e)';
-const PACKAGE = 'nika-open-nika-0.127.0.tgz';
+const VERSION = '0.129.0';
+// The engine the 0.129.0 ledgers record: the public v0.129.0 binary's
+// `nika --version`, the commit tag v0.129.0 names.
+const ENGINE = 'nika 0.129.0 (2dca9ccbe)';
+const PACKAGE = 'nika-open-nika-0.129.0.tgz';
 const currentEvidence = [
   'gauntlet/projects-depth/results.json',
   'gauntlet/results/hostile.json',

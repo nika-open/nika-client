@@ -9,7 +9,7 @@ import { machineObject } from './machine.js';
  * refuses the engine here, at identity (`nika --sdk-identity`, `GET /health`),
  * before any spawn or job, never in the middle of a run.
  *
- * Generation 2 (engine 0.123, kept by 0.124, 0.125, 0.126 and 0.127, which
+ * Generation 2 (engine 0.123, kept by 0.124, 0.125, 0.126, 0.127, 0.128 and 0.129, which
  * changed no object a published SDK reads closed): a compile question may be
  * `choice` with its `options`, and a catch-up firing's receipt origin may name the
  * silence it answers for (`missed_first`, `missed_count`). An engine on
