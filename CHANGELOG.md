@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `NikaAccessPin` names the `antigravity` seat, so an editor completes it. The
+  type still takes any string.
+
 ## [0.129.0] - 2026-12-21
 
 ### Changed
