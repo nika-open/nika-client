@@ -896,11 +896,11 @@ export interface NikaTraceVerifyResult {
 /**
  * An access pin: the path the engine takes to the workflow's models, the value
  * `nika run --access` and `nika check --access` take. `model:` picks the
- * intelligence; the pin picks the path. Engine 0.123.1 knows the classes
+ * intelligence; the pin picks the path. Engine 0.129.0 knows the classes
  * `local`, `mock`, `harness`, `oauth` and `api` and the harness seats
- * `claude-code`, `codex`, `copilot`, `gemini-cli`, `grok-build`, `kimi-code`,
- * `opencode` and `qwen-code`. Known words aid completion without closing the
- * set: the engine, never the SDK, judges a pin.
+ * `antigravity`, `claude-code`, `codex`, `copilot`, `gemini-cli`,
+ * `grok-build`, `kimi-code`, `opencode` and `qwen-code`. Known words aid
+ * completion without closing the set: the engine, never the SDK, judges a pin.
  */
 export type NikaAccessPin =
   | 'local'
@@ -908,6 +908,7 @@ export type NikaAccessPin =
   | 'harness'
   | 'oauth'
   | 'api'
+  | 'antigravity'
   | 'claude-code'
   | 'codex'
   | 'copilot'

@@ -223,10 +223,10 @@ named none, so the package's `run_refused` stood in its place.
 A workflow's `model:` picks the intelligence; an access pin picks the path
 the engine takes to it, the value `nika run --access` takes. It is an access
 class (`local`, `mock`, `harness`, `oauth`, `api`) or a harness seat
-(`claude-code`, `codex`, `copilot`, `gemini-cli`, `grok-build`, `kimi-code`,
-`opencode`, `qwen-code`), the words engine 0.123.1 knows. The type,
-`NikaAccessPin`, lists them for completion and still takes any string: the
-engine, never the package, judges a pin.
+(`antigravity`, `claude-code`, `codex`, `copilot`, `gemini-cli`, `grok-build`,
+`kimi-code`, `opencode`, `qwen-code`), the words engine 0.129.0 knows. The
+type, `NikaAccessPin`, lists them for completion and still takes any string:
+the engine, never the package, judges a pin.
 
 ```ts
 const run = await nika.run('triage.nika', { access: 'codex' });
