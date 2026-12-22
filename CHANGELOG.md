@@ -7,12 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.129.0] - 2026-12-21
+
 ### Added
 
 - `NikaAccessPin` names the `antigravity` seat, so an editor completes it. The
   type still takes any string.
-
-## [0.129.0] - 2026-12-21
 
 ### Changed
 
@@ -20,8 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   protocol stays 2. `package.json` is 0.129.0 and `sync:native-versions` moved
   the four native payload manifests, the `optionalDependencies` and the
   lockfile with it. `ENGINE_QUAL_PIN` and `ENGINE_CANDIDATE` name the commit
-  engine tag `v0.129.0` names (`nika 0.129.0 (2dca9ccbe)`). The package's API
-  is the one of 0.127.0. Engine 0.128 had no package release.
+  engine tag `v0.129.0` names (`nika 0.129.0 (2dca9ccbe)`). Apart from the
+  type above, the package's API is the one of 0.127.0. Engine 0.128 had no package release.
 - The pinned `openapi.json` and `src/generated/openapi.d.ts` are the served
   document of the released engine 0.129.0. It differs from 0.127.0's in
   `info.version` only, a live `nika serve` 0.129.0 serves that same document,
