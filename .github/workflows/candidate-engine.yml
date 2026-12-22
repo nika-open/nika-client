@@ -107,7 +107,7 @@ jobs:
           fi
           probe_root=$(mktemp -d "${RUNNER_TEMP:-/tmp}/nika-client-candidate-type-drift.XXXXXX")
           project_dir="$probe_root/project"
-          workflows_dir="$probe_root/workflows"
+          workflows_dir="$project_dir/workflows"
           state_dir="$probe_root/state"
           token_file="$probe_root/serve.token"
           server_pid=""
